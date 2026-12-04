@@ -95,12 +95,12 @@ export default function SriLankaPage() {
               </Reveal>
             </div>
           </div>
-          <div className="absolute bottom-0 left-0 w-full h-20 bg-gradient-to-b from-transparent to-white" />
+          <div className="absolute bottom-0 left-0 w-full h-20 bg-gradient-to-b from-transparent to-slate-100" />
         </div>
       </section>
 
       {/* Combined Articles Section */}
-      <section className="py-20 relative overflow-hidden">
+      <section className="py-20 relative bg-slate-100 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute -top-32 -right-16 w-72 h-72 bg-slate-200/30 rounded-full blur-3xl" />
           <div className="absolute bottom-0 left-0 w-80 h-80 bg-slate-200/30 rounded-full blur-3xl" />
@@ -111,7 +111,7 @@ export default function SriLankaPage() {
               {Array.from({ length: 6 }).map((_, idx) => (
                 <div
                   key={idx}
-                  className="overflow-hidden bg-white border border-gray-100 rounded-2xl shadow-sm p-0 flex flex-col"
+                  className="overflow-hidden bg-white border border-gray-200 rounded-2xl shadow-md p-0 flex flex-col"
                 >
                   <Skeleton className="h-48 w-full rounded-t-2xl rounded-b-none" />
                   <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
@@ -133,7 +133,7 @@ export default function SriLankaPage() {
               {posts.map((post: any, idx) => (
                 <Reveal key={post.id} className={idx % 2 === 0 ? "delay-75" : ""}>
                   <Link href={`/sri-lanka/${post.slug || post.id}`} className="block h-full">
-                    <Card className="pt-0 group overflow-hidden h-full bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-xl transition-all hover:-translate-y-1">
+                    <Card className="pt-0 group overflow-hidden h-full bg-white border border-gray-200 rounded-2xl shadow-md hover:shadow-xl transition-all hover:-translate-y-1">
                       <div className="relative h-48 w-full overflow-hidden">
                         <Image
                           src={post.image || "/placeholder.svg"}

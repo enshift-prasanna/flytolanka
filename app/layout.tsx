@@ -1,6 +1,5 @@
 import type React from "react";
 import type { Metadata } from "next";
-import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Poppins } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
@@ -28,8 +27,8 @@ export const metadata: Metadata = {
 
 const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-heading",
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  variable: "--font-poppins",
   display: "swap",
 });
 
@@ -40,10 +39,8 @@ export default function RootLayout({
 }>) {
   return (
     <ClerkProvider>
-      <html lang="en">
-        <body
-          className={`font-sans ${GeistSans.variable} ${GeistMono.variable} ${poppins.variable}`}
-        >
+      <html lang="en" className={`${poppins.variable} ${GeistMono.variable}`}>
+        <body className={`${poppins.className} font-sans antialiased`}>
           <AuthProvider>
             <Navigation />
             <Suspense fallback={null}>

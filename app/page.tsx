@@ -342,7 +342,7 @@ export default function HomePage() {
                   Sri Lanka Tour Packages | Sri Lanka Holidays
                 </h2>
                 <h1 className="text-4xl lg:text-6xl font-bold text-balance leading-tight">
-                  <span className="bg-gradient-to-r from-white via-yellow-200 to-yellow-400 bg-clip-text text-transparent drop-shadow">
+                  <span className="text-white">
                     Sri Lanka Private Driver
                   </span>
                   <br className="hidden sm:block" />
@@ -426,13 +426,10 @@ export default function HomePage() {
       </section>
 
       {/* Our Services Section */}
-      <section id="services" className="py-20 relative scroll-mt-24">
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-50/30 via-white to-slate-100/30"></div>
-        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-slate-100/10 to-slate-200/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-gradient-to-br from-slate-100/10 to-slate-200/10 rounded-full blur-3xl"></div>
+      <section id="services" className="py-20 bg-slate-100/80 relative scroll-mt-24">
         <div className="relative container mx-auto px-4 lg:px-24">
-          <Reveal className="text-center mb-16">
-            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
+          <Reveal className="text-center mb-14">
+            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
               Our Premium Services
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -441,284 +438,123 @@ export default function HomePage() {
             </p>
           </Reveal>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Reveal className="h-full">
-              <Card className="group hover:shadow-xl transition-all duration-300 border-0 shadow-md hover:-translate-y-1 bg-white h-full flex flex-col">
-                <CardHeader className="text-center pb-4 flex-shrink-0">
-                  <div className="w-14 h-14 bg-gradient-to-r from-primary to-secondary rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg">
-                    <span className="text-xl text-white">🏛️</span>
-                  </div>
-                  <CardTitle className="text-lg font-bold text-primary group-hover:text-primary/80 transition-colors leading-tight">
-                    Customizable Tour Packages
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="flex-grow flex flex-col justify-between text-sm text-gray-600">
-                  <div className="space-y-3">
-                    <div className="flex items-center space-x-3">
-                      <span className="w-2 h-2 bg-primary rounded-full flex-shrink-0 mt-1"></span>
-                      <p className="text-sm">
-                        <strong className="text-gray-800">
-                          Cultural Tours:
-                        </strong>{" "}
-                        Ancient temples & UNESCO sites
-                      </p>
+            {[
+              {
+                icon: "🏛️",
+                title: "Customizable Tour Packages",
+                titleColor: "text-primary",
+                dotColor: "bg-primary",
+                delay: "",
+                items: [
+                  { label: "Cultural Tours:", text: "Ancient temples & UNESCO sites" },
+                  { label: "Adventure Tours:", text: "Hiking, rafting & wildlife safaris" },
+                  { label: "Relaxation:", text: "Pristine beaches & hill stations" },
+                ],
+              },
+              {
+                icon: "🐘",
+                title: "Wildlife & Nature",
+                titleColor: "text-secondary",
+                dotColor: "bg-green-500",
+                delay: "delay-75",
+                items: [
+                  { label: "Wildlife Safaris:", text: "Elephants, leopards & exotic birds" },
+                  { label: "Photography Tours:", text: "Capture stunning landscapes" },
+                ],
+              },
+              {
+                icon: "🏰",
+                title: "City & Heritage Tours",
+                titleColor: "text-primary",
+                dotColor: "bg-orange-500",
+                delay: "delay-100",
+                items: [
+                  { label: "City Tours:", text: "Colombo, Kandy & Galle with expert guides" },
+                  { label: "Heritage:", text: "Rich history, culture & traditions" },
+                ],
+              },
+              {
+                icon: "🚗",
+                title: "Transportation Services",
+                titleColor: "text-primary",
+                dotColor: "bg-purple-500",
+                delay: "delay-150",
+                items: [
+                  { label: "Airport Transfers:", text: "Comfortable & reliable service" },
+                  { label: "Private Vehicles:", text: "Professional drivers for your journey" },
+                ],
+              },
+              {
+                icon: "🏨",
+                title: "Accommodation",
+                titleColor: "text-primary",
+                dotColor: "bg-cyan-500",
+                delay: "",
+                items: [
+                  { label: "Hotels & Resorts:", text: "Handpicked for your budget" },
+                  { label: "Homestays:", text: "Authentic local experiences" },
+                ],
+              },
+              {
+                icon: "🌿",
+                title: "Eco-Tourism & Village Tours",
+                titleColor: "text-secondary",
+                dotColor: "bg-teal-500",
+                delay: "delay-75",
+                items: [
+                  { label: "Sustainable Tourism:", text: "Visit local communities" },
+                  { label: "Village Activities:", text: "Traditional cultural experiences" },
+                ],
+              },
+              {
+                icon: "💕",
+                title: "Honeymoon Packages",
+                titleColor: "text-primary",
+                dotColor: "bg-pink-500",
+                delay: "delay-100",
+                items: [
+                  { label: "Romantic Getaways:", text: "Special arrangements for couples" },
+                  { label: "Memorable Trips:", text: "Create lasting memories together" },
+                ],
+              },
+              {
+                icon: "📞",
+                title: "Travel Assistance",
+                titleColor: "text-primary",
+                dotColor: "bg-indigo-500",
+                delay: "delay-150",
+                items: [
+                  { label: "24/7 Support:", text: "Hassle-free travel experience" },
+                  { label: "Visa & Insurance:", text: "Complete travel assistance" },
+                ],
+              },
+            ].map((service) => (
+              <Reveal key={service.title} className={`${service.delay} h-full`}>
+                <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm p-6 gap-4 h-full flex flex-col">
+                  <CardHeader className="p-0 flex flex-col items-center text-center gap-3">
+                    <div className="w-14 h-14 bg-gradient-to-r from-primary to-secondary rounded-2xl flex items-center justify-center shadow-md">
+                      <span className="text-xl text-white">{service.icon}</span>
                     </div>
-                    <div className="flex items-center space-x-3">
-                      <span className="w-2 h-2 bg-primary rounded-full flex-shrink-0 mt-1"></span>
-                      <p className="text-sm">
-                        <strong className="text-gray-800">
-                          Adventure Tours:
-                        </strong>{" "}
-                        Hiking, rafting & wildlife safaris
-                      </p>
+                    <CardTitle className={`text-lg font-bold ${service.titleColor} leading-snug min-h-[3rem] flex items-center justify-center`}>
+                      {service.title}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="p-0 pt-4 border-t border-gray-100 flex-grow text-sm text-gray-600">
+                    <div className="space-y-3">
+                      {service.items.map((item) => (
+                        <div key={item.label} className="flex items-start gap-2.5">
+                          <span className={`w-2 h-2 ${service.dotColor} rounded-full flex-shrink-0 mt-[7px]`} />
+                          <p className="text-sm leading-relaxed">
+                            <strong className="text-gray-800">{item.label}</strong>{" "}
+                            {item.text}
+                          </p>
+                        </div>
+                      ))}
                     </div>
-                    <div className="flex items-center space-x-3">
-                      <span className="w-2 h-2 bg-primary rounded-full flex-shrink-0 mt-1"></span>
-                      <p className="text-sm">
-                        <strong className="text-gray-800">Relaxation:</strong>{" "}
-                        Pristine beaches & hill stations
-                      </p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </Reveal>
-
-            <Reveal className="delay-75 h-full">
-              <Card className="group hover:shadow-xl transition-all duration-300 border-0 shadow-md hover:-translate-y-1 bg-white h-full flex flex-col">
-                <CardHeader className="text-center pb-4 flex-shrink-0">
-                  <div className="w-14 h-14 bg-gradient-to-r from-primary to-secondary rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg">
-                    <span className="text-xl text-white">🐘</span>
-                  </div>
-                  <CardTitle className="text-lg font-bold text-secondary group-hover:text-secondary/80 transition-colors leading-tight">
-                    Wildlife & Nature
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="flex-grow flex flex-col justify-between text-sm text-gray-600">
-                  <div className="space-y-3">
-                    <div className="flex items-center space-x-3">
-                      <span className="w-2 h-2 bg-green-500 rounded-full flex-shrink-0 mt-1"></span>
-                      <p className="text-sm">
-                        <strong className="text-gray-800">
-                          Wildlife Safaris:
-                        </strong>{" "}
-                        Elephants, leopards & exotic birds
-                      </p>
-                    </div>
-                    <div className="flex items-center space-x-3">
-                      <span className="w-2 h-2 bg-green-500 rounded-full flex-shrink-0 mt-1"></span>
-                      <p className="text-sm">
-                        <strong className="text-gray-800">
-                          Photography Tours:
-                        </strong>{" "}
-                        Capture stunning landscapes
-                      </p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </Reveal>
-
-            <Reveal className="delay-100 h-full">
-              <Card className="group hover:shadow-xl transition-all duration-300 border-0 shadow-md hover:-translate-y-1 bg-white h-full flex flex-col">
-                <CardHeader className="text-center pb-4 flex-shrink-0">
-                  <div className="w-14 h-14 bg-gradient-to-r from-primary to-secondary rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg">
-                    <span className="text-xl text-white">🏰</span>
-                  </div>
-                  <CardTitle className="text-lg font-bold text-primary group-hover:text-primary/80 transition-colors leading-tight">
-                    City & Heritage Tours
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="flex-grow flex flex-col justify-between text-sm text-gray-600">
-                  <div className="space-y-3">
-                    <div className="flex items-center space-x-3">
-                      <span className="w-2 h-2 bg-orange-500 rounded-full flex-shrink-0 mt-1"></span>
-                      <p className="text-sm">
-                        <strong className="text-gray-800">City Tours:</strong>{" "}
-                        Colombo, Kandy & Galle with expert guides
-                      </p>
-                    </div>
-                    <div className="flex items-center space-x-3">
-                      <span className="w-2 h-2 bg-orange-500 rounded-full flex-shrink-0 mt-1"></span>
-                      <p className="text-sm">
-                        <strong className="text-gray-800">Heritage:</strong>{" "}
-                        Rich history, culture & traditions
-                      </p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </Reveal>
-
-            <Reveal className="delay-150 h-full">
-              <Card className="group hover:shadow-xl transition-all duration-300 border-0 shadow-md hover:-translate-y-1 bg-white h-full flex flex-col">
-                <CardHeader className="text-center pb-4 flex-shrink-0">
-                  <div className="w-14 h-14 bg-gradient-to-r from-primary to-secondary rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg">
-                    <span className="text-xl text-white">🚗</span>
-                  </div>
-                  <CardTitle className="text-lg font-bold text-primary group-hover:text-primary/80 transition-colors leading-tight">
-                    Transportation Services
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="flex-grow flex flex-col justify-between text-sm text-gray-600">
-                  <div className="space-y-3">
-                    <div className="flex items-center space-x-3">
-                      <span className="w-2 h-2 bg-purple-500 rounded-full flex-shrink-0 mt-1"></span>
-                      <p className="text-sm">
-                        <strong className="text-gray-800">
-                          Airport Transfers:
-                        </strong>{" "}
-                        Comfortable & reliable service
-                      </p>
-                    </div>
-                    <div className="flex items-center space-x-3">
-                      <span className="w-2 h-2 bg-purple-500 rounded-full flex-shrink-0 mt-1"></span>
-                      <p className="text-sm">
-                        <strong className="text-gray-800">
-                          Private Vehicles:
-                        </strong>{" "}
-                        Professional drivers for your journey
-                      </p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </Reveal>
-
-            <Reveal className="h-full">
-              <Card className="group hover:shadow-xl transition-all duration-300 border-0 shadow-md hover:-translate-y-1 bg-white h-full flex flex-col">
-                <CardHeader className="text-center pb-4 flex-shrink-0">
-                  <div className="w-14 h-14 bg-gradient-to-r from-primary to-secondary rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg">
-                    <span className="text-xl text-white">🏨</span>
-                  </div>
-                  <CardTitle className="text-lg font-bold text-primary group-hover:text-primary/80 transition-colors leading-tight">
-                    Accommodation
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="flex-grow flex flex-col justify-between text-sm text-gray-600">
-                  <div className="space-y-3">
-                    <div className="flex items-center space-x-3">
-                      <span className="w-2 h-2 bg-cyan-500 rounded-full flex-shrink-0 mt-1"></span>
-                      <p className="text-sm">
-                        <strong className="text-gray-800">
-                          Hotels & Resorts:
-                        </strong>{" "}
-                        Handpicked for your budget
-                      </p>
-                    </div>
-                    <div className="flex items-center space-x-3">
-                      <span className="w-2 h-2 bg-cyan-500 rounded-full flex-shrink-0 mt-1"></span>
-                      <p className="text-sm">
-                        <strong className="text-gray-800">Homestays:</strong>{" "}
-                        Authentic local experiences
-                      </p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </Reveal>
-
-            <Reveal className="delay-75 h-full">
-              <Card className="group hover:shadow-xl transition-all duration-300 border-0 shadow-md hover:-translate-y-1 bg-white h-full flex flex-col">
-                <CardHeader className="text-center pb-4 flex-shrink-0">
-                  <div className="w-14 h-14 bg-gradient-to-r from-primary to-secondary rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg">
-                    <span className="text-xl text-white">🌿</span>
-                  </div>
-                  <CardTitle className="text-lg font-bold text-secondary group-hover:text-secondary/80 transition-colors leading-tight">
-                    Eco-Tourism & Village Tours
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="flex-grow flex flex-col justify-between text-sm text-gray-600">
-                  <div className="space-y-3">
-                    <div className="flex items-center space-x-3">
-                      <span className="w-2 h-2 bg-teal-500 rounded-full flex-shrink-0 mt-1"></span>
-                      <p className="text-sm">
-                        <strong className="text-gray-800">
-                          Sustainable Tourism:
-                        </strong>{" "}
-                        Visit local communities
-                      </p>
-                    </div>
-                    <div className="flex items-center space-x-3">
-                      <span className="w-2 h-2 bg-teal-500 rounded-full flex-shrink-0 mt-1"></span>
-                      <p className="text-sm">
-                        <strong className="text-gray-800">
-                          Village Activities:
-                        </strong>{" "}
-                        Traditional cultural experiences
-                      </p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </Reveal>
-
-            <Reveal className="delay-100 h-full">
-              <Card className="group hover:shadow-xl transition-all duration-300 border-0 shadow-md hover:-translate-y-1 bg-white h-full flex flex-col">
-                <CardHeader className="text-center pb-4 flex-shrink-0">
-                  <div className="w-14 h-14 bg-gradient-to-r from-primary to-secondary rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg">
-                    <span className="text-xl text-white">💕</span>
-                  </div>
-                  <CardTitle className="text-lg font-bold text-primary group-hover:text-primary/80 transition-colors leading-tight">
-                    Honeymoon Packages
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="flex-grow flex flex-col justify-between text-sm text-gray-600">
-                  <div className="space-y-3">
-                    <div className="flex items-center space-x-3">
-                      <span className="w-2 h-2 bg-pink-500 rounded-full flex-shrink-0 mt-1"></span>
-                      <p className="text-sm">
-                        <strong className="text-gray-800">
-                          Romantic Getaways:
-                        </strong>{" "}
-                        Special arrangements for couples
-                      </p>
-                    </div>
-                    <div className="flex items-center space-x-3">
-                      <span className="w-2 h-2 bg-pink-500 rounded-full flex-shrink-0 mt-1"></span>
-                      <p className="text-sm">
-                        <strong className="text-gray-800">
-                          Memorable Trips:
-                        </strong>{" "}
-                        Create lasting memories together
-                      </p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </Reveal>
-
-            <Reveal className="delay-150 h-full">
-              <Card className="group hover:shadow-xl transition-all duration-300 border-0 shadow-md hover:-translate-y-1 bg-white h-full flex flex-col">
-                <CardHeader className="text-center pb-4 flex-shrink-0">
-                  <div className="w-14 h-14 bg-gradient-to-r from-primary to-secondary rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg">
-                    <span className="text-xl text-white">📞</span>
-                  </div>
-                  <CardTitle className="text-lg font-bold text-primary group-hover:text-primary/80 transition-colors leading-tight">
-                    Travel Assistance
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="flex-grow flex flex-col justify-between text-sm text-gray-600">
-                  <div className="space-y-3">
-                    <div className="flex items-center space-x-3">
-                      <span className="w-2 h-2 bg-indigo-500 rounded-full flex-shrink-0 mt-1"></span>
-                      <p className="text-sm">
-                        <strong className="text-gray-800">24/7 Support:</strong>{" "}
-                        Hassle-free travel experience
-                      </p>
-                    </div>
-                    <div className="flex items-center space-x-3">
-                      <span className="w-2 h-2 bg-indigo-500 rounded-full flex-shrink-0 mt-1"></span>
-                      <p className="text-sm">
-                        <strong className="text-gray-800">
-                          Visa & Insurance:
-                        </strong>{" "}
-                        Complete travel assistance
-                      </p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </Reveal>
+                  </CardContent>
+                </Card>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
@@ -769,9 +605,7 @@ export default function HomePage() {
                   i === 1 ? "delay-100" : i === 2 ? "delay-150" : ""
                 }`}
               >
-                <div
-                  className={`group h-full bg-white/10 border-white/20 p-5 sm:p-10 hover:bg-white/20 hover:scale-102 backdrop-blur-lg text-white rounded-2xl text-center border transition-all duration-300 hover:shadow-2xl relative`}
-                >
+                <div className="h-full bg-white/10 border-white/20 p-5 sm:p-10 backdrop-blur-lg text-white rounded-2xl text-center border relative">
                   {i === 2 && (
                     <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-yellow-400 text-black px-3 py-1 rounded-full text-xs font-bold">
                       LATEST AWARD

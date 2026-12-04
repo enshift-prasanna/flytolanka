@@ -127,11 +127,11 @@ export default function CategoryPage({ params }: PageProps) {
             </div>
           </div>
         </div>
-        <div className="absolute bottom-0 left-0 w-full h-20 bg-gradient-to-b from-transparent to-white pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-full h-20 bg-gradient-to-b from-transparent to-slate-100 pointer-events-none" />
       </section>
 
       {/* Packages Grid */}
-      <section className="py-20 relative bg-gradient-to-br from-gray-50 via-white to-slate-100 overflow-hidden">
+      <section className="py-20 relative bg-slate-100 overflow-hidden">
         <div className="absolute -top-24 -right-10 w-72 h-72 bg-slate-200/30 rounded-full blur-3xl" />
         <div className="absolute bottom-0 left-0 w-72 h-72 bg-slate-200/30 rounded-full blur-3xl" />
         <div className="relative container mx-auto px-4 lg:px-24">
@@ -140,7 +140,7 @@ export default function CategoryPage({ params }: PageProps) {
               {Array.from({ length: 6 }).map((_, idx) => (
                 <div
                   key={idx}
-                  className="overflow-hidden bg-white border border-gray-100 rounded-2xl shadow-sm p-0 flex flex-col"
+                  className="overflow-hidden bg-white border border-gray-200 rounded-2xl shadow-md p-0 flex flex-col"
                 >
                   <Skeleton className="h-48 w-full rounded-t-2xl rounded-b-none" />
                   <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
@@ -168,7 +168,7 @@ export default function CategoryPage({ params }: PageProps) {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
               {packages.map((pkg: any, idx: number) => (
                 <Reveal key={pkg.id} className={idx % 2 === 0 ? 'delay-75' : ''}>
-                  <Card className="pt-0 group overflow-hidden h-full bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-xl transition-all hover:-translate-y-1">
+                  <Card className="pt-0 group overflow-hidden h-full bg-white border border-gray-200 rounded-2xl shadow-md hover:shadow-xl transition-all hover:-translate-y-1">
                     <div className="relative h-48 w-full overflow-hidden">
                       <Image src={optimizeImage(pkg.image, 600)} alt={pkg.title} width={600} height={400} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/0 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -186,11 +186,11 @@ export default function CategoryPage({ params }: PageProps) {
                       <div className="flex items-center justify-between pt-4 border-t">
                         <div className="flex flex-col">
                           {(pkg.oldPrice || pkg.pricingTiers?.oldPrice) && (
-                            <span className="text-xs sm:text-sm font-semibold text-red-500 line-through">
+                            <span className="text-xs sm:text-sm font-semibold text-red-500 line-through notranslate" translate="no">
                               {pkg.oldPrice || pkg.pricingTiers?.oldPrice}
                             </span>
                           )}
-                          <span className="text-lg font-bold text-secondary leading-tight">
+                          <span className="text-lg font-bold text-secondary leading-tight notranslate" translate="no">
                             {pkg.price
                               ? pkg.price
                               : getStartingTierPrice(pkg.pricingTiers) > 0

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Phone, Mail, Calendar } from "lucide-react";
 import { Show, UserButton } from "@clerk/nextjs";
+import { GoogleTranslate } from "@/components/GoogleTranslate";
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -36,7 +37,7 @@ export function Navigation() {
       {/* Top contact bar */}
       <div className="bg-secondary text-white py-2">
         <div className="container mx-auto px-4 lg:px-24 flex justify-between items-center text-sm">
-          <div className="flex items-center gap-4 mx-auto lg:mx-0">
+          <div className="flex items-center gap-4 mx-auto lg:mx-0 notranslate" translate="no">
             <Link href="tel:+94765533874" className="flex items-center gap-1">
               <Phone className="h-4 w-4" />
               <span>+94 76 553 3874</span>
@@ -60,14 +61,14 @@ export function Navigation() {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-2 shrink-0">
-            <div className="bg-primary text-white px-3 py-2 rounded-lg font-bold text-xl">
+            <div className="bg-primary text-white px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg font-bold text-lg sm:text-xl notranslate" translate="no">
               FTLT
             </div>
             <div className="flex flex-col">
-              <span className="font-bold text-xl text-gray-900">
+              <span className="font-bold text-base sm:text-xl text-gray-900 leading-tight notranslate" translate="no">
                 Fly To Lanka Tours
               </span>
-              <span className="text-sm text-gray-600">Travel & Transport</span>
+              <span className="text-xs sm:text-sm text-gray-600">Travel & Transport</span>
             </div>
           </Link>
 
@@ -89,43 +90,47 @@ export function Navigation() {
             </Link>
           </div>
 
-          {/* Right Side: Strictly Sign-in Related */}
-          <div className="hidden md:flex items-center shrink-0">
-            <Show when="signed-in">
-              <div className="flex items-center space-x-3">
-                <Link href="/my-bookings">
-                  <Button className="h-10 px-5 text-[15px] bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black font-semibold rounded-lg shadow-sm border border-yellow-300 transition-all hover:shadow-md">
-                    My Bookings
+          {/* Right Side: Language Switcher + Sign-in + Mobile Menu */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <GoogleTranslate />
+
+            <div className="hidden md:flex items-center shrink-0">
+              <Show when="signed-in">
+                <div className="flex items-center space-x-3">
+                  <Link href="/my-bookings">
+                    <Button className="h-10 px-5 text-[15px] bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black font-semibold rounded-lg shadow-sm border border-yellow-300 transition-all hover:shadow-md">
+                      My Bookings
+                    </Button>
+                  </Link>
+                  <div className="rounded-full p-[2.5px] bg-gradient-to-r from-yellow-400 to-yellow-500 border border-yellow-300 shadow-sm flex items-center justify-center hover:shadow-md transition-all">
+                    <UserButton />
+                  </div>
+                </div>
+              </Show>
+              <Show when="signed-out">
+                <Link href="/sign-in">
+                  <Button className="h-10 px-6 text-[15px] bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black font-semibold rounded-lg shadow-sm border border-yellow-300 transition-all hover:shadow-md">
+                    Sign In
                   </Button>
                 </Link>
-                <div className="rounded-full p-[2.5px] bg-gradient-to-r from-yellow-400 to-yellow-500 border border-yellow-300 shadow-sm flex items-center justify-center hover:shadow-md transition-all">
-                  <UserButton />
-                </div>
-              </div>
-            </Show>
-            <Show when="signed-out">
-              <Link href="/sign-in">
-                <Button className="h-10 px-6 text-[15px] bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black font-semibold rounded-lg shadow-sm border border-yellow-300 transition-all hover:shadow-md">
-                  Sign In
-                </Button>
-              </Link>
-            </Show>
-          </div>
+              </Show>
+            </div>
 
-          {/* Mobile menu button */}
-          <Button
-            variant="ghost"
-            size="icon"
-            className="md:hidden"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle navigation menu"
-          >
-            {isOpen ? (
-              <X className="h-7 w-7 text-gray-800" />
-            ) : (
-              <Menu className="h-7 w-7 text-gray-800" />
-            )}
-          </Button>
+            {/* Mobile menu button */}
+            <Button
+              variant="ghost"
+              size="icon"
+              className="md:hidden"
+              onClick={() => setIsOpen(!isOpen)}
+              aria-label="Toggle navigation menu"
+            >
+              {isOpen ? (
+                <X className="h-7 w-7 text-gray-800" />
+              ) : (
+                <Menu className="h-7 w-7 text-gray-800" />
+              )}
+            </Button>
+          </div>
         </div>
 
         {/* Mobile Navigation Dropdown */}

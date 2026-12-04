@@ -768,7 +768,7 @@ export default function PackageDetailPage({ params }: { params: { id: string } }
                                       }`}
                                     >
                                       <div className="text-[9px] text-gray-500 leading-tight">{t.key} pax</div>
-                                      <div className="font-semibold text-gray-900 leading-tight">${packageData?.pricingTiers?.adultTiers?.[t.key]}</div>
+                                      <div className="font-semibold text-gray-900 leading-tight notranslate" translate="no">${packageData?.pricingTiers?.adultTiers?.[t.key]}</div>
                                     </div>
                                   );
                                 })}
@@ -797,7 +797,7 @@ export default function PackageDetailPage({ params }: { params: { id: string } }
                           <span className="text-[10px] font-semibold text-emerald-800 uppercase tracking-wider">
                             {isHoneymoon ? "Price per Couple (2 Adults)" : "Total Package Price"}
                           </span>
-                          <div className="text-xl font-black text-emerald-700">
+                          <div className="text-xl font-black text-emerald-700 notranslate" translate="no">
                             ${estimatedPricing.grandTotal} USD
                           </div>
                           {isHoneymoon ? (
@@ -848,7 +848,7 @@ export default function PackageDetailPage({ params }: { params: { id: string } }
                       {error && <p className="text-center text-red-600 mt-1.5 text-xs">{error}</p>}
                       <div className="text-center text-[11px] text-gray-500 pt-0.5">
                         <span>Questions? Call us at </span>
-                        <span className="font-semibold text-secondary">+94 76 553 3874</span>
+                        <span className="font-semibold text-secondary notranslate" translate="no">+94 76 553 3874</span>
                       </div>
                     </form>
                   </CardContent>
@@ -882,7 +882,7 @@ export default function PackageDetailPage({ params }: { params: { id: string } }
                   </span>
                 )}
               </div>
-              <div className="text-2xl sm:text-3xl lg:text-4xl font-black text-gray-950 tracking-tight leading-none whitespace-nowrap">
+              <div className="text-2xl sm:text-3xl lg:text-4xl font-black text-gray-950 tracking-tight leading-none whitespace-nowrap notranslate" translate="no">
                 {getBottomBarPrice() === "Custom Quote" ? "Custom Quote" : `USD ${getBottomBarPrice()}`}
               </div>
               {getBottomBarPrice() !== "Custom Quote" && (

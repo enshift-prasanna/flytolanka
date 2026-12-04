@@ -541,7 +541,7 @@ const AdminPage: React.FC = () => {
   if (!user) return null;
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 notranslate" translate="no">
       <div className="container mx-auto px-4 lg:px-24 py-8">
         <div className="mb-8 flex justify-between items-center">
           <div>
