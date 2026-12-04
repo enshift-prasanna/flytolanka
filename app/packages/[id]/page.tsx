@@ -58,6 +58,9 @@ async function fetchPackage(id: string) {
   return res.json();
 }
 
+const ADULT_OPTIONS = Array.from({ length: 45 }, (_, i) => String(i + 1));
+const KID_INFANT_OPTIONS = Array.from({ length: 21 }, (_, i) => String(i));
+
 export default function PackageDetailPage({ params }: { params: { id: string } }) {
   const { user, isSignedIn } = useUser();
   const [packageData, setPackageData] = useState<any>(null);
@@ -73,8 +76,8 @@ export default function PackageDetailPage({ params }: { params: { id: string } }
     arrival: '',
     departure: '',
     adults: '1',
-    children: '',
-    infants: '',
+    children: '0',
+    infants: '0',
     requirements: '',
     phone: '',
     contactMethod: '',
@@ -195,7 +198,7 @@ export default function PackageDetailPage({ params }: { params: { id: string } }
     setForm({ ...form, [e.target.id]: e.target.value });
   };
   const handleSelect = (id: string, value: string) => {
-    setForm({ ...form, [id]: value });
+    setForm((prev) => ({ ...prev, [id]: value }));
   };
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -268,8 +271,8 @@ export default function PackageDetailPage({ params }: { params: { id: string } }
           arrival: '',
           departure: '',
           adults: '1',
-          children: '',
-          infants: '',
+          children: '0',
+          infants: '0',
           requirements: '',
           phone: '',
           contactMethod: '',
@@ -591,15 +594,42 @@ export default function PackageDetailPage({ params }: { params: { id: string } }
                             <div className="grid grid-cols-3 gap-1.5">
                               <div className="space-y-0.5">
                                 <Label htmlFor="adults" className="text-[10px] font-semibold leading-tight block">Adults (13+)</Label>
-                                <Input id="adults" type="number" min="0" value={form.adults} onChange={handleChange} placeholder="1" className="h-8 text-xs text-center px-1" />
+                                <Select value={form.adults || '1'} onValueChange={v => handleSelect('adults', v)}>
+                                  <SelectTrigger id="adults" className="h-8 text-xs px-2">
+                                    <SelectValue placeholder="1" />
+                                  </SelectTrigger>
+                                  <SelectContent className="max-h-60">
+                                    {ADULT_OPTIONS.map((num) => (
+                                      <SelectItem key={num} value={num}>{num}</SelectItem>
+                                    ))}
+                                  </SelectContent>
+                                </Select>
                               </div>
                               <div className="space-y-0.5">
                                 <Label htmlFor="children" className="text-[10px] font-semibold leading-tight block">Kids (6-12)</Label>
-                                <Input id="children" type="text" value={form.children} onChange={handleChange} placeholder="0" className="h-8 text-xs text-center px-1" />
+                                <Select value={form.children || '0'} onValueChange={v => handleSelect('children', v)}>
+                                  <SelectTrigger id="children" className="h-8 text-xs px-2">
+                                    <SelectValue placeholder="0" />
+                                  </SelectTrigger>
+                                  <SelectContent className="max-h-60">
+                                    {KID_INFANT_OPTIONS.map((num) => (
+                                      <SelectItem key={num} value={num}>{num}</SelectItem>
+                                    ))}
+                                  </SelectContent>
+                                </Select>
                               </div>
                               <div className="space-y-0.5">
                                 <Label htmlFor="infants" className="text-[10px] font-semibold leading-tight block">Infants (0-5)</Label>
-                                <Input id="infants" type="number" min="0" value={form.infants} onChange={handleChange} placeholder="0" className="h-8 text-xs text-center px-1" />
+                                <Select value={form.infants || '0'} onValueChange={v => handleSelect('infants', v)}>
+                                  <SelectTrigger id="infants" className="h-8 text-xs px-2">
+                                    <SelectValue placeholder="0" />
+                                  </SelectTrigger>
+                                  <SelectContent className="max-h-60">
+                                    {KID_INFANT_OPTIONS.map((num) => (
+                                      <SelectItem key={num} value={num}>{num}</SelectItem>
+                                    ))}
+                                  </SelectContent>
+                                </Select>
                               </div>
                             </div>
                           )}
@@ -671,15 +701,42 @@ export default function PackageDetailPage({ params }: { params: { id: string } }
                             <div className="grid grid-cols-3 gap-2">
                               <div className="space-y-1">
                                 <Label htmlFor="adults" className="text-xs sm:text-[13px] font-semibold leading-tight block text-gray-800">Adults (13+)</Label>
-                                <Input id="adults" type="number" min="0" value={form.adults} onChange={handleChange} placeholder="1" className="h-9 text-xs sm:text-sm text-center px-1" />
+                                <Select value={form.adults || '1'} onValueChange={v => handleSelect('adults', v)}>
+                                  <SelectTrigger id="adults" className="h-9 text-xs sm:text-sm px-2.5">
+                                    <SelectValue placeholder="1" />
+                                  </SelectTrigger>
+                                  <SelectContent className="max-h-60">
+                                    {ADULT_OPTIONS.map((num) => (
+                                      <SelectItem key={num} value={num}>{num}</SelectItem>
+                                    ))}
+                                  </SelectContent>
+                                </Select>
                               </div>
                               <div className="space-y-1">
                                 <Label htmlFor="children" className="text-xs sm:text-[13px] font-semibold leading-tight block text-gray-800">Kids (6-12)</Label>
-                                <Input id="children" type="number" min="0" value={form.children} onChange={handleChange} placeholder="0" className="h-9 text-xs sm:text-sm text-center px-1" />
+                                <Select value={form.children || '0'} onValueChange={v => handleSelect('children', v)}>
+                                  <SelectTrigger id="children" className="h-9 text-xs sm:text-sm px-2.5">
+                                    <SelectValue placeholder="0" />
+                                  </SelectTrigger>
+                                  <SelectContent className="max-h-60">
+                                    {KID_INFANT_OPTIONS.map((num) => (
+                                      <SelectItem key={num} value={num}>{num}</SelectItem>
+                                    ))}
+                                  </SelectContent>
+                                </Select>
                               </div>
                               <div className="space-y-1">
                                 <Label htmlFor="infants" className="text-xs sm:text-[13px] font-semibold leading-tight block text-gray-800">Infants (0-5)</Label>
-                                <Input id="infants" type="number" min="0" value={form.infants} onChange={handleChange} placeholder="0" className="h-9 text-xs sm:text-sm text-center px-1" />
+                                <Select value={form.infants || '0'} onValueChange={v => handleSelect('infants', v)}>
+                                  <SelectTrigger id="infants" className="h-9 text-xs sm:text-sm px-2.5">
+                                    <SelectValue placeholder="0" />
+                                  </SelectTrigger>
+                                  <SelectContent className="max-h-60">
+                                    {KID_INFANT_OPTIONS.map((num) => (
+                                      <SelectItem key={num} value={num}>{num}</SelectItem>
+                                    ))}
+                                  </SelectContent>
+                                </Select>
                               </div>
                             </div>
                           )}

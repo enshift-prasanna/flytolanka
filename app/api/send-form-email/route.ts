@@ -22,9 +22,9 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Please select a valid upcoming arrival date.' }, { status: 400 });
     }
 
-    const rawAdults = parseInt(data.adults || data['Number of Adults'] || '1', 10) || 1;
-    const rawInfants = parseInt(data.infants || data['Number of Infants'] || '0', 10) || 0;
-    if (rawInfants > 15 || rawAdults > 90) {
+    const rawAdults = parseInt(data.adults || data['Number of Adults'] || data['Number of Adults (13+)'] || '1', 10) || 1;
+    const rawInfants = parseInt(data.infants || data['Number of Infants'] || data['Number of Infants (0 to 5)'] || '0', 10) || 0;
+    if (rawInfants > 25 || rawAdults > 90) {
       console.warn('Spambot blocked due to unreasonable passenger counts:', { rawAdults, rawInfants });
       return NextResponse.json({ error: 'Please enter a valid passenger count.' }, { status: 400 });
     }
@@ -67,9 +67,9 @@ export async function POST(request: Request) {
     const packageId = data.packageId || null;
     const arrivalDate = data.arrival || data['Arrival Date'] || '';
     const departureDate = data.departure || data['Departure Date'] || '';
-    const adults = parseInt(data.adults || data['Number of Adults'] || '1', 10) || 1;
-    const children = parseInt(data.children || data['Number of Children (Age)'] || '0', 10) || 0;
-    const infants = parseInt(data.infants || data['Number of Infants'] || '0', 10) || 0;
+    const adults = parseInt(data.adults || data['Number of Adults'] || data['Number of Adults (13+)'] || '1', 10) || 1;
+    const children = parseInt(data.children || data['Number of Children (Age)'] || data['Number of Children (6 to 12)'] || '0', 10) || 0;
+    const infants = parseInt(data.infants || data['Number of Infants'] || data['Number of Infants (0 to 5)'] || '0', 10) || 0;
     const specialNotes = data.specialNotes || data['Special Notes'] || data.requirements || '';
     const totalPrice = data.totalPrice !== undefined && data.totalPrice !== null ? Number(data.totalPrice) : null;
     const adultTotal = data.adultTotal !== undefined ? Number(data.adultTotal) : null;
