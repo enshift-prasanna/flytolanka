@@ -87,31 +87,23 @@ export const FixedButtons = () => {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with us on WhatsApp"
-        className="fixed right-1 bottom-1 lg:right-3 lg:bottom-3 z-30 flex items-center group no-underline cursor-pointer select-none"
+        className="fixed right-5 bottom-5 lg:right-6 lg:bottom-6 z-30 flex items-center justify-center w-14 h-14 lg:w-[60px] lg:h-[60px] rounded-full bg-[#25D366] text-white shadow-lg hover:bg-[#20bd5a] transition-transform duration-200 hover:scale-105 cursor-pointer select-none"
       >
-        {/* Chat with us text bubble */}
-        <span className="relative bg-[#25D366] text-white px-4 py-2 lg:px-4.5 lg:py-2.5 rounded-full text-sm lg:text-[15px] font-medium shadow-md whitespace-nowrap transition-transform duration-200 group-hover:scale-105 mr-[-6px]">
-          Chat with us
-          <span
-            className="absolute right-[-6px] top-1/2 -translate-y-1/2 w-0 h-0"
-            style={{
-              borderLeft: "7px solid #25D366",
-              borderTop: "6px solid transparent",
-              borderBottom: "6px solid transparent",
-            }}
-          />
-        </span>
-
-        {/* Animated WhatsApp icon */}
-        <div className="flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
-          <iframe
-            src="https://lottie.host/embed/1207ea19-22eb-4450-b8f9-d03b3a00f187/EVzS4iKWsm.lottie"
-            title="WhatsApp Animation"
-            className="w-[88px] h-[88px] lg:w-[100px] lg:h-[100px]"
-            style={{ border: "none", background: "none", pointerEvents: "none" }}
-            allowFullScreen
-          />
-        </div>
+        {/* Subtle pulsing ring */}
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 rounded-full bg-[#25D366]/45 animate-ping"
+          style={{ animationDuration: "2.4s" }}
+        />
+        {/* WhatsApp SVG Icon */}
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 32 32"
+          fill="currentColor"
+          className="relative z-10 w-8 h-8 lg:w-9 lg:h-9"
+        >
+          <path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.353.615 4.651 1.784 6.675L2.667 29.333l6.835-1.792A13.27 13.27 0 0 0 16.004 29.333c7.364 0 13.333-5.969 13.333-13.333S23.368 2.667 16.004 2.667Zm0 24.417a11.03 11.03 0 0 1-5.636-1.545l-.404-.24-4.056 1.064 1.083-3.953-.263-.419a11.028 11.028 0 0 1-1.693-5.891c0-6.112 4.972-11.083 11.085-11.083 2.961 0 5.744 1.153 7.837 3.248a11.01 11.01 0 0 1 3.246 7.835c0 6.113-4.972 11.084-11.199 11.084Zm6.077-8.303c-.333-.167-1.971-.972-2.276-1.083-.306-.111-.528-.167-.75.167-.222.333-.861 1.083-1.055 1.306-.195.222-.389.25-.722.083-.333-.167-1.407-.519-2.68-1.654-.99-.883-1.659-1.973-1.853-2.306-.195-.333-.021-.513.146-.68.15-.149.333-.389.5-.583.167-.195.222-.333.333-.556.111-.222.056-.417-.028-.583-.083-.167-.75-1.806-1.028-2.473-.271-.65-.546-.562-.75-.572-.194-.01-.417-.012-.639-.012a1.224 1.224 0 0 0-.889.417c-.306.333-1.167 1.139-1.167 2.778s1.194 3.223 1.361 3.445c.167.222 2.35 3.588 5.694 5.031.795.344 1.416.549 1.9.703.799.254 1.526.218 2.1.132.641-.096 1.971-.806 2.249-1.584.278-.778.278-1.445.194-1.584-.083-.139-.305-.222-.638-.389Z" />
+        </svg>
       </a>
     </>
   )

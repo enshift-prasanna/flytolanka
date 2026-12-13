@@ -19,9 +19,9 @@ export const metadata: Metadata = {
   keywords:
     "Sri Lanka travel, transportation, drivers, vehicles, tours, airport transfer",
   icons: {
-    icon: "/ftl.png",
-    shortcut: "/ftl.png",
-    apple: "/ftl.png",
+    icon: "/ftl-logo.png",
+    shortcut: "/ftl-logo.png",
+    apple: "/ftl-logo.png",
   },
 };
 
