@@ -191,14 +191,23 @@ export default function CategoryPage({ params }: PageProps) {
                             </span>
                           )}
                           <span className="text-lg font-bold text-secondary leading-tight notranslate" translate="no">
-                            {pkg.price
-                              ? pkg.price
+                            {isHoneymoon && pkg.pricingTiers?.couplePrice
+                              ? `USD $ ${Number(pkg.pricingTiers.couplePrice).toLocaleString()}`
                               : getStartingTierPrice(pkg.pricingTiers) > 0
-                                ? `From USD $ ${getStartingTierPrice(pkg.pricingTiers)}`
-                                : "Contact for Pricing"}
+                                ? `USD $ ${getStartingTierPrice(pkg.pricingTiers).toLocaleString()}`
+                                : pkg.price
+                                  ? pkg.price
+                                  : "Contact for Pricing"}
                           </span>
-                          {((pkg.price && pkg.price !== "Contact for Pricing") || getStartingTierPrice(pkg.pricingTiers) > 0) &&
-                            !(typeof pkg.price === "string" && /(per\s+person|per\s+couple|\/person|\/pp)/i.test(pkg.price)) && (
+                          {((isHoneymoon && pkg.pricingTiers?.couplePrice) ||
+                            getStartingTierPrice(pkg.pricingTiers) > 0 ||
+                            (pkg.price && pkg.price !== "Contact for Pricing")) &&
+                            !(
+                              getStartingTierPrice(pkg.pricingTiers) === 0 &&
+                              !(isHoneymoon && pkg.pricingTiers?.couplePrice) &&
+                              typeof pkg.price === "string" &&
+                              /(per\s+person|per\s+couple|\/person|\/pp)/i.test(pkg.price)
+                            ) && (
                               <span className="text-xs font-medium text-gray-500 mt-0.5">
                                 {isHoneymoon ? "per couple" : "per person"}
                               </span>

@@ -52,8 +52,8 @@ export function extractPriceNumber(priceStr: string | number | null | undefined)
 export function getStartingTierPrice(pricingTiers: PricingConfig | null | undefined): number {
   if (!pricingTiers) return 0;
   if (pricingTiers.adultTiers) {
-    const keys: string[] = ["1", "2", "3", "4-5", "6-8", "9-15", "16-30", "31-45"];
-    // Prefer 1 person rate, or the first configured tier
+    const keys: string[] = ["2", "1", "3", "4-5", "6-8", "9-15", "16-30", "31-45"];
+    // Prefer 2 persons per-person rate, or the first configured tier
     for (const k of keys) {
       const val = pricingTiers.adultTiers[k];
       if (val !== undefined && val !== "" && !isNaN(Number(val)) && Number(val) > 0) {

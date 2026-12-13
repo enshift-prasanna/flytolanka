@@ -122,17 +122,17 @@ export default function PackageDetailPage({ params }: { params: { id: string } }
     }
   };
 
-  // Format clean starting price for the bottom bar
+  // Format clean 2-person (or starting) per-person price for hero & bottom bar
   const getBottomBarPrice = () => {
     if (isHoneymoon && packageData?.pricingTiers?.couplePrice) {
-      return `$${packageData.pricingTiers.couplePrice}`;
+      return `$${Number(packageData.pricingTiers.couplePrice).toLocaleString()}`;
     }
     const startingTier = getStartingTierPrice(packageData?.pricingTiers);
     if (startingTier > 0) {
-      return `$${startingTier}`;
+      return `$${startingTier.toLocaleString()}`;
     }
     if (packageData?.pricingTiers?.adultPrice) {
-      return `$${packageData.pricingTiers.adultPrice}`;
+      return `$${Number(packageData.pricingTiers.adultPrice).toLocaleString()}`;
     }
     if (packageData?.price) {
       const num = extractPriceNumber(packageData.price);
@@ -428,21 +428,28 @@ export default function PackageDetailPage({ params }: { params: { id: string } }
                         <p className="font-semibold">{packageData.days} Days</p>
                       </div>
                     </div>
-                    {packageData.price && (
+                    {(getBottomBarPrice() !== "Custom Quote" || packageData.price) && (
                       <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-xl px-4 py-3 border border-white/10">
-                        <Star className="h-6 w-6 text-secondary fill-current" />
+                        <Star className="h-6 w-6 text-secondary fill-current shrink-0" />
                         <div>
                           <p className="text-xs uppercase tracking-wide text-white/70">Price</p>
                           <div className="flex items-baseline gap-2">
                             {(packageData.oldPrice || packageData.pricingTiers?.oldPrice) && (
-                              <span className="text-xs sm:text-sm text-red-400 line-through font-medium">
+                              <span className="text-xs sm:text-sm text-red-400 line-through font-medium notranslate" translate="no">
                                 {packageData.oldPrice || packageData.pricingTiers?.oldPrice}
                               </span>
                             )}
-                            <p className="font-semibold">
-                              {packageData.price}
+                            <p className="font-semibold notranslate" translate="no">
+                              {getBottomBarPrice() !== "Custom Quote"
+                                ? `USD ${getBottomBarPrice()}`
+                                : packageData.price}
                             </p>
                           </div>
+                          {getBottomBarPrice() !== "Custom Quote" && (
+                            <p className="text-[11px] text-white/75 leading-tight">
+                              {isHoneymoon ? "per couple" : "per person"}
+                            </p>
+                          )}
                         </div>
                       </div>
                     )}
