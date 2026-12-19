@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import Image from "next/image";
 import { Search, X, Clock, ArrowRight } from "lucide-react";
 import { getStartingTierPrice } from "@/lib/pricing";
@@ -12,6 +13,7 @@ interface PackageSearchBarProps {
   packages?: any[];
   placeholder?: string;
   className?: string;
+  variant?: "default" | "navbar";
 }
 
 export function PackageSearchBar({
@@ -19,7 +21,9 @@ export function PackageSearchBar({
   packages: propPackages,
   placeholder = "Search tour packages (e.g. Ella, Safari, Beach, Cultural)...",
   className = "",
+  variant = "default",
 }: PackageSearchBarProps) {
+  const isNavbar = variant === "navbar";
   const router = useRouter();
   const [query, setQuery] = useState(initialQuery);
   const [open, setOpen] = useState(false);
@@ -109,11 +113,6 @@ export function PackageSearchBar({
     }
   };
 
-  const handleSuggestionClick = (pkg: any) => {
-    setOpen(false);
-    router.push(`/packages/${pkg.slug || pkg.id}`);
-  };
-
   const formatSuggestionPrice = (pkg: any) => {
     const honeymoon = isHoneymoonPackage(pkg);
     if (honeymoon && pkg?.pricingTiers?.couplePrice) {
@@ -131,9 +130,13 @@ export function PackageSearchBar({
     <div ref={containerRef} className={`relative w-full z-40 ${className}`}>
       <form
         onSubmit={handleSubmit}
-        className="flex items-center bg-white rounded-full shadow-xl border border-white/40 p-1.5 pl-4 sm:pl-5 transition-shadow focus-within:ring-2 focus-within:ring-yellow-400"
+        className={`flex items-center bg-white rounded-full transition-shadow focus-within:ring-2 focus-within:ring-yellow-400 ${
+          isNavbar
+            ? "border border-gray-300 shadow-xs p-1 pl-3.5"
+            : "border border-white/40 shadow-xl p-1.5 pl-4 sm:pl-5"
+        }`}
       >
-        <Search className="h-5 w-5 text-gray-400 shrink-0 mr-2.5" />
+        <Search className={`${isNavbar ? "h-4 w-4 mr-2" : "h-5 w-5 mr-2.5"} text-gray-400 shrink-0`} />
         <input
           type="text"
           value={query}
@@ -144,7 +147,9 @@ export function PackageSearchBar({
           onFocus={() => setOpen(true)}
           placeholder={placeholder}
           aria-label="Search tour packages"
-          className="w-full bg-transparent text-gray-900 placeholder:text-gray-400 text-sm sm:text-base focus:outline-none py-1.5 pr-2"
+          className={`w-full bg-transparent text-gray-900 placeholder:text-gray-400 focus:outline-none pr-2 ${
+            isNavbar ? "text-xs sm:text-sm py-1" : "text-sm sm:text-base py-1.5"
+          }`}
         />
         {query && (
           <button
@@ -154,14 +159,16 @@ export function PackageSearchBar({
               setOpen(true);
             }}
             aria-label="Clear search"
-            className="p-1.5 text-gray-400 hover:text-gray-600 shrink-0 cursor-pointer"
+            className="p-1 text-gray-400 hover:text-gray-600 shrink-0 cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
         )}
         <button
           type="submit"
-          className="bg-yellow-400 hover:bg-yellow-500 text-black font-bold text-sm sm:text-base px-5 sm:px-6 py-2 sm:py-2.5 rounded-full transition-colors shrink-0 cursor-pointer flex items-center gap-1.5"
+          className={`bg-yellow-400 hover:bg-yellow-500 text-black font-bold rounded-full transition-colors shrink-0 cursor-pointer flex items-center gap-1.5 ${
+            isNavbar ? "text-xs sm:text-sm px-4 py-1.5" : "text-sm sm:text-base px-5 sm:px-6 py-2 sm:py-2.5"
+          }`}
         >
           <span>Search</span>
         </button>
@@ -179,10 +186,10 @@ export function PackageSearchBar({
                 {suggestions.map((pkg) => {
                   const priceLabel = formatSuggestionPrice(pkg);
                   return (
-                    <button
+                    <Link
                       key={pkg.id}
-                      type="button"
-                      onClick={() => handleSuggestionClick(pkg)}
+                      href={`/packages/${pkg.slug || pkg.id}`}
+                      onClick={() => setOpen(false)}
                       className="w-full flex items-center gap-3 px-4 py-2.5 text-left hover:bg-slate-50 transition-colors cursor-pointer"
                     >
                       <div className="relative w-12 h-12 rounded-lg overflow-hidden shrink-0 bg-gray-100">
@@ -216,7 +223,7 @@ export function PackageSearchBar({
                         </div>
                       </div>
                       <ArrowRight className="h-4 w-4 text-gray-400 shrink-0" />
-                    </button>
+                    </Link>
                   );
                 })}
               </div>

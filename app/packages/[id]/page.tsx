@@ -409,7 +409,7 @@ export default function PackageDetailPage({ params }: { params: { id: string } }
               <Reveal>
                 <div className="max-w-4xl text-white">
                   <div className="flex flex-wrap items-center gap-3 mb-4 sm:mb-5">
-                    <Link href="/packages" className="inline-flex items-center gap-2 text-white/90 hover:text-white text-sm backdrop-blur-sm px-3.5 py-1.5 rounded-full bg-black/30 hover:bg-black/50 border border-white/20 transition-colors">
+                    <Link href="/packages/search" className="inline-flex items-center gap-2 text-white/90 hover:text-white text-sm backdrop-blur-sm px-3.5 py-1.5 rounded-full bg-black/30 hover:bg-black/50 border border-white/20 transition-colors">
                       <ArrowLeft className="h-4 w-4" /> Back
                     </Link>
                     {/* <Badge className="bg-emerald-600/90 backdrop-blur-sm px-3 py-1 rounded-full shadow shadow-emerald-900/30">{category?.name}</Badge> */}

@@ -4,9 +4,10 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Phone, Mail, Calendar } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Show, UserButton } from "@clerk/nextjs";
 import { GoogleTranslate } from "@/components/GoogleTranslate";
+import { PackageSearchBar } from "@/components/PackageSearchBar";
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -34,28 +35,6 @@ export function Navigation() {
 
   return (
     <header className="bg-white shadow-sm border-b sticky top-0 z-50">
-      {/* Top contact bar */}
-      <div className="bg-secondary text-white py-2">
-        <div className="container mx-auto px-4 lg:px-24 flex justify-between items-center text-sm">
-          <div className="flex items-center gap-4 mx-auto lg:mx-0 notranslate" translate="no">
-            <Link href="tel:+94765533874" className="flex items-center gap-1">
-              <Phone className="h-4 w-4" />
-              <span>+94 76 553 3874</span>
-            </Link>
-            <Link
-              href="mailto:info@flytolanka.com"
-              className="flex items-center gap-1"
-            >
-              <Mail className="h-4 w-4" />
-              <span>info@flytolanka.com</span>
-            </Link>
-          </div>
-          <div className="hidden md:block">
-            <span>24/7 Customer Support</span>
-          </div>
-        </div>
-      </div>
-
       {/* Main navigation */}
       <nav className="container mx-auto px-4 lg:px-24 py-4">
         <div className="flex items-center justify-between">
@@ -177,6 +156,15 @@ export function Navigation() {
           </div>
         )}
       </nav>
+
+      {/* Slim Package Search Bar */}
+      <div className="bg-secondary py-2">
+        <div className="container mx-auto px-4 lg:px-24">
+          <div className="max-w-2xl mx-auto">
+            <PackageSearchBar variant="navbar" />
+          </div>
+        </div>
+      </div>
     </header>
   );
 }

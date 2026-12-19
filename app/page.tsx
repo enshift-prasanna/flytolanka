@@ -10,7 +10,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Turnstile } from "@/components/Turnstile";
-import { PackageSearchBar } from "@/components/PackageSearchBar";
 import { PackageCard } from "@/components/PackageCard";
 
 // Reusable reveal animation wrapper
@@ -57,7 +56,6 @@ function Reveal({
 
 export default function HomePage() {
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const [allPackages, setAllPackages] = useState<any[]>([]);
   const [randomPackages, setRandomPackages] = useState<any[]>([]);
   const [packagesLoading, setPackagesLoading] = useState(true);
 
@@ -156,7 +154,6 @@ export default function HomePage() {
       .then((res) => res.json())
       .then((data) => {
         if (!active || !Array.isArray(data)) return;
-        setAllPackages(data);
         const shuffled = [...data];
         for (let i = shuffled.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
@@ -166,7 +163,6 @@ export default function HomePage() {
       })
       .catch(() => {
         if (active) {
-          setAllPackages([]);
           setRandomPackages([]);
         }
       })
@@ -194,10 +190,6 @@ export default function HomePage() {
           <div className="absolute bottom-0 left-0 w-full h-20 bg-gradient-to-b from-transparent via-white/5 to-white/20 pointer-events-none"></div>
         </div>
         <div className="relative container mx-auto px-4 lg:px-24">
-          {/* Top Hero Search Bar */}
-          <div className="max-w-3xl mx-auto mb-7 lg:mb-10 relative z-40">
-            <PackageSearchBar packages={allPackages} />
-          </div>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
             <Reveal className="relative delay-150 lg:col-span-5">
               <div className="bg-secondary bg-opacity-95 border border-white/20 rounded-2xl p-6 lg:p-7 shadow-xl text-white">
