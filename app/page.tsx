@@ -7,8 +7,11 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import Image from "next/image";
+import Link from "next/link";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Turnstile } from "@/components/Turnstile";
+import { PackageSearchBar } from "@/components/PackageSearchBar";
+import { PackageCard } from "@/components/PackageCard";
 
 // Reusable reveal animation wrapper
 function Reveal({
@@ -54,6 +57,9 @@ function Reveal({
 
 export default function HomePage() {
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [allPackages, setAllPackages] = useState<any[]>([]);
+  const [randomPackages, setRandomPackages] = useState<any[]>([]);
+  const [packagesLoading, setPackagesLoading] = useState(true);
 
   // Booking Form State
   const [form, setForm] = useState({
@@ -143,22 +149,55 @@ export default function HomePage() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/package")
+      .then((res) => res.json())
+      .then((data) => {
+        if (!active || !Array.isArray(data)) return;
+        setAllPackages(data);
+        const shuffled = [...data];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        setRandomPackages(shuffled.slice(0, 8));
+      })
+      .catch(() => {
+        if (active) {
+          setAllPackages([]);
+          setRandomPackages([]);
+        }
+      })
+      .finally(() => {
+        if (active) setPackagesLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <div className="flex flex-col min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100 [scrollbar-width:thin] [scrollbar-color:hsl(var(--primary))_#e0f2fe]">
       {/* Hero Section */}
       <section
         id="hero"
-        className="relative bg-gradient-to-br from-primary via-primary/90 to-primary/80 py-4 lg:pt-8 lg:pb-12 overflow-hidden"
+        className="relative bg-gradient-to-br from-primary via-primary/90 to-primary/80 py-6 lg:pt-8 lg:pb-12"
       >
         {/* Animated subtle beams */}
-        <div className="pointer-events-none absolute inset-0">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="animate-pulse-slow absolute inset-0 bg-[radial-gradient(circle_at_30%_40%,rgba(255,255,255,0.12),transparent_60%)]" />
+          <div className="absolute inset-0 bg-black/20"></div>
+          <div className="absolute inset-0 bg-[url('/modern-luxury-car-in-sri-lanka-with-palm-trees-and.png')] bg-cover bg-center opacity-10"></div>
+          {/* Smooth transition to next section */}
+          <div className="absolute bottom-0 left-0 w-full h-20 bg-gradient-to-b from-transparent via-white/5 to-white/20 pointer-events-none"></div>
         </div>
-        <div className="absolute inset-0 bg-black/20"></div>
-        <div className="absolute inset-0 bg-[url('/modern-luxury-car-in-sri-lanka-with-palm-trees-and.png')] bg-cover bg-center opacity-10"></div>
-        {/* Smooth transition to next section */}
-        <div className="absolute bottom-0 left-0 w-full h-20 bg-gradient-to-b from-transparent via-white/5 to-white/20 pointer-events-none"></div>
         <div className="relative container mx-auto px-4 lg:px-24">
+          {/* Top Hero Search Bar */}
+          <div className="max-w-3xl mx-auto mb-7 lg:mb-10 relative z-40">
+            <PackageSearchBar packages={allPackages} />
+          </div>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
             <Reveal className="relative delay-150 lg:col-span-5">
               <div className="bg-secondary bg-opacity-95 border border-white/20 rounded-2xl p-6 lg:p-7 shadow-xl text-white">
@@ -425,6 +464,59 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Featured Random Tour Packages Section */}
+      <section id="featured-packages" className="py-16 lg:py-20 bg-white relative scroll-mt-24">
+        <div className="container mx-auto px-4 lg:px-24">
+          <Reveal className="text-center mb-12">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+              Explore Sri Lanka Tour Packages
+            </h2>
+            <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto">
+              Handpicked tours across Sri Lanka — refresh to discover more itineraries
+            </p>
+          </Reveal>
+
+          {packagesLoading ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {Array.from({ length: 8 }).map((_, idx) => (
+                <div
+                  key={idx}
+                  className="overflow-hidden bg-white border border-gray-200 rounded-2xl shadow-md p-0 flex flex-col"
+                >
+                  <Skeleton className="h-40 w-full rounded-t-2xl rounded-b-none" />
+                  <div className="p-4 space-y-2.5">
+                    <Skeleton className="h-5 w-3/4" />
+                    <Skeleton className="h-4 w-full" />
+                    <Skeleton className="h-4 w-2/3" />
+                    <div className="pt-3 border-t border-gray-100 flex items-center justify-between">
+                      <Skeleton className="h-5 w-20" />
+                      <Skeleton className="h-8 w-20 rounded-lg" />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : randomPackages.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {randomPackages.map((pkg) => (
+                <PackageCard key={pkg.id} pkg={pkg} compact />
+              ))}
+            </div>
+          ) : null}
+
+          <div className="text-center mt-10">
+            <Link href="/packages">
+              <Button
+                size="lg"
+                className="bg-secondary hover:bg-secondary/90 text-white font-semibold px-8 py-3 rounded-full shadow-md"
+              >
+                View All Packages →
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Our Services Section */}
       <section id="services" className="py-20 bg-slate-100/80 relative scroll-mt-24">
         <div className="relative container mx-auto px-4 lg:px-24">
@@ -530,7 +622,7 @@ export default function HomePage() {
               },
             ].map((service) => (
               <Reveal key={service.title} className={`${service.delay} h-full`}>
-                <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm p-6 gap-4 h-full flex flex-col">
+                <Card className="bg-white border border-gray-200 rounded-2xl shadow-sm p-6 gap-2 h-full flex flex-col">
                   <CardHeader className="p-0 flex flex-col items-center text-center gap-3">
                     <div className="w-14 h-14 bg-gradient-to-r from-primary to-secondary rounded-2xl flex items-center justify-center shadow-md">
                       <span className="text-xl text-white">{service.icon}</span>
