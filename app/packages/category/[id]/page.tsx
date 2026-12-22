@@ -9,7 +9,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { optimizeImage } from "@/lib/utils"
 import { Skeleton } from "@/components/ui/skeleton"
-import { getStartingTierPrice } from "@/lib/pricing"
+import { PackageCard } from "@/components/PackageCard"
 
 import { useEffect, useState, useRef } from "react"
 
@@ -136,92 +136,36 @@ export default function CategoryPage({ params }: PageProps) {
         <div className="absolute bottom-0 left-0 w-72 h-72 bg-slate-200/30 rounded-full blur-3xl" />
         <div className="relative container mx-auto px-4 lg:px-24">
           {loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-              {Array.from({ length: 6 }).map((_, idx) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {Array.from({ length: 8 }).map((_, idx) => (
                 <div
                   key={idx}
                   className="overflow-hidden bg-white border border-gray-200 rounded-2xl shadow-md p-0 flex flex-col"
                 >
-                  <Skeleton className="h-48 w-full rounded-t-2xl rounded-b-none" />
-                  <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
+                  <Skeleton className="h-40 w-full rounded-t-2xl rounded-b-none" />
+                  <div className="p-4 space-y-2.5 flex-1 flex flex-col justify-between">
                     <div className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <Skeleton className="h-6 w-3/4" />
-                        <Skeleton className="h-5 w-16 rounded-full" />
-                      </div>
+                      <Skeleton className="h-5 w-3/4" />
                       <Skeleton className="h-4 w-full" />
                       <Skeleton className="h-4 w-4/5" />
                       <div className="flex items-center gap-2 pt-1">
-                        <Skeleton className="h-4 w-4 rounded-full" />
-                        <Skeleton className="h-4 w-20" />
+                        <Skeleton className="h-3.5 w-3.5 rounded-full" />
+                        <Skeleton className="h-3.5 w-16" />
                       </div>
                     </div>
-                    <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
-                      <Skeleton className="h-6 w-28" />
-                      <Skeleton className="h-9 w-28 rounded-lg" />
+                    <div className="pt-3 border-t border-gray-100 flex items-center justify-between">
+                      <Skeleton className="h-5 w-20" />
+                      <Skeleton className="h-8 w-20 rounded-lg" />
                     </div>
                   </div>
                 </div>
               ))}
             </div>
           ) : packages.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {packages.map((pkg: any, idx: number) => (
-                <Reveal key={pkg.id} className={idx % 2 === 0 ? 'delay-75' : ''}>
-                  <Card className="pt-0 group overflow-hidden h-full bg-white border border-gray-200 rounded-2xl shadow-md hover:shadow-xl transition-all hover:-translate-y-1">
-                    <div className="relative h-48 w-full overflow-hidden">
-                      <Image src={optimizeImage(pkg.image, 600)} alt={pkg.title} width={600} height={400} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/0 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                      <Badge className="absolute top-4 left-4 bg-secondary">{category?.name}</Badge>
-                    </div>
-                    <CardHeader className="space-y-2">
-                      <CardTitle className="text-lg font-semibold text-gray-900 group-hover:text-primary transition-colors">{pkg.title}</CardTitle>
-                      <CardDescription className="text-gray-600 leading-relaxed line-clamp-3">{pkg.shortDescription}</CardDescription>
-                      <div className="flex items-center text-sm text-gray-600">
-                        <Clock className="h-4 w-4 mr-1" />
-                        <span>{pkg.days} Days</span>
-                      </div>
-                    </CardHeader>
-                    <CardContent className="space-y-4">
-                      <div className="flex items-center justify-between pt-4 border-t">
-                        <div className="flex flex-col">
-                          {(pkg.oldPrice || pkg.pricingTiers?.oldPrice) && (
-                            <span className="text-xs sm:text-sm font-semibold text-red-500 line-through notranslate" translate="no">
-                              {pkg.oldPrice || pkg.pricingTiers?.oldPrice}
-                            </span>
-                          )}
-                          <span className="text-lg font-bold text-secondary leading-tight notranslate" translate="no">
-                            {isHoneymoon && pkg.pricingTiers?.couplePrice
-                              ? `USD $ ${Number(pkg.pricingTiers.couplePrice).toLocaleString()}`
-                              : getStartingTierPrice(pkg.pricingTiers) > 0
-                                ? `USD $ ${getStartingTierPrice(pkg.pricingTiers).toLocaleString()}`
-                                : pkg.price
-                                  ? pkg.price
-                                  : "Contact for Pricing"}
-                          </span>
-                          {((isHoneymoon && pkg.pricingTiers?.couplePrice) ||
-                            getStartingTierPrice(pkg.pricingTiers) > 0 ||
-                            (pkg.price && pkg.price !== "Contact for Pricing")) &&
-                            !(
-                              getStartingTierPrice(pkg.pricingTiers) === 0 &&
-                              !(isHoneymoon && pkg.pricingTiers?.couplePrice) &&
-                              typeof pkg.price === "string" &&
-                              /(per\s+person|per\s+couple|\/person|\/pp)/i.test(pkg.price)
-                            ) && (
-                              <span className="text-xs font-medium text-gray-500 mt-0.5">
-                                {isHoneymoon ? "per couple" : "per person"}
-                              </span>
-                            )}
-                        </div>
-                        <Link href={`/packages/${pkg.slug || pkg.id}`}>
-                          <Button className="bg-secondary hover:bg-secondary/80">
-                            View Details
-                            <ArrowRight className="ml-2 h-4 w-4" />
-                          </Button>
-                        </Link>
-                      </div>
-                    </CardContent>
-                  </Card>
+                <Reveal key={pkg.id} className={idx % 2 === 0 ? 'delay-75 h-full' : 'h-full'}>
+                  <PackageCard pkg={pkg} categoryName={category?.name} compact />
                 </Reveal>
               ))}
             </div>
