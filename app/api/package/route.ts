@@ -37,6 +37,55 @@ export async function GET(req: Request) {
       where.status = statusFilter;
     }
 
+    const q = (searchParams.get("q") || "").trim();
+    if (q) {
+      where.OR = [
+        { title: { contains: q, mode: "insensitive" } },
+        { slug: { contains: q, mode: "insensitive" } },
+        { createdByUsername: { contains: q, mode: "insensitive" } },
+      ];
+    }
+
+    const pageParam = searchParams.get("page");
+    if (pageParam) {
+      const page = Math.max(1, parseInt(pageParam, 10) || 1);
+      const limit = Math.min(50, Math.max(1, parseInt(searchParams.get("limit") || "15", 10) || 15));
+
+      const [total, packages] = await Promise.all([
+        (prisma.package as any).count({ where }),
+        (prisma.package as any).findMany({
+          where,
+          orderBy: { id: "desc" },
+          skip: (page - 1) * limit,
+          take: limit,
+          select: {
+            id: true,
+            slug: true,
+            title: true,
+            categoryId: true,
+            days: true,
+            price: true,
+            pricingTiers: true,
+            shortDescription: true,
+            image: true,
+            status: true,
+            createdById: true,
+            createdByUsername: true,
+            createdAt: true,
+          },
+        }),
+      ]);
+
+      const enriched = await attachCategories(packages);
+      return NextResponse.json({
+        items: enriched,
+        total,
+        page,
+        limit,
+        totalPages: Math.max(1, Math.ceil(total / limit)),
+      });
+    }
+
     const packages = await (prisma.package as any).findMany({
       where,
       orderBy: { id: "desc" },
@@ -93,13 +142,16 @@ export async function POST(req: Request) {
   const slug = await generateUniquePackageSlug(cleanData.slug || cleanData.title);
 
   const isMain = session.role === "MAIN_ADMIN";
+  const now = new Date();
   const createData: any = {
     ...cleanData,
     slug,
     status: isMain ? "APPROVED" : "PENDING",
     createdByUsername: session.username,
+    createdAt: now,
+    updatedAt: now,
     ...(isMain
-      ? { approvedAt: new Date() }
+      ? { approvedAt: now }
       : { createdById: session.id, approvedAt: null }),
   };
 

@@ -11,7 +11,7 @@ import { GROUP_TIERS } from "@/lib/pricing";
 import { RichTextEditor } from "@/components/rich-text-editor";
 import { useAuth } from "@/components/auth-context";
 import { uploadAdminImage } from "@/lib/cloudinary-upload";
-import { Clock, Lock, Users } from "lucide-react";
+import { Clock, Lock, Users, Search, ChevronLeft, ChevronRight } from "lucide-react";
 
 const EMPTY_PACKAGE_FORM = {
   title: "",
@@ -45,8 +45,15 @@ export default function AdminPackagesPage() {
   const { isMainAdmin, isSubAdmin } = useAuth();
   const [categories, setCategories] = useState<any[]>([]);
   const [packages, setPackages] = useState<any[]>([]);
+  const [packagesLoading, setPackagesLoading] = useState(true);
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [totalPackages, setTotalPackages] = useState(0);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [loadingEditId, setLoadingEditId] = useState<string | null>(null);
   const [packageForm, setPackageForm] = useState(EMPTY_PACKAGE_FORM);
   const [editingPackage, setEditingPackage] = useState<string | null>(null);
+  const PAGE_SIZE = 15;
 
   const selectedCategoryObj = categories.find((c) => c.id === packageForm.categoryId);
   const isHoneymoonCategory = Boolean(
@@ -55,12 +62,30 @@ export default function AdminPackagesPage() {
       packageForm.categoryId === "68babf3c85d85b76f41bcfe5"
   );
 
-  const fetchAdminPackages = () => {
-    fetch("/api/package?scope=admin&detailed=true")
+  const fetchAdminPackages = (targetPage = page, query = searchQuery) => {
+    setPackagesLoading(true);
+    const params = new URLSearchParams({
+      scope: "admin",
+      page: String(targetPage),
+      limit: String(PAGE_SIZE),
+    });
+    if (query.trim()) params.set("q", query.trim());
+
+    fetch(`/api/package?${params.toString()}`)
       .then((res) => res.json())
       .then((data) => {
-        if (Array.isArray(data)) setPackages(data);
-      });
+        if (data && Array.isArray(data.items)) {
+          setPackages(data.items);
+          setTotalPackages(data.total || 0);
+          setTotalPages(data.totalPages || 1);
+          setPage(data.page || targetPage);
+        } else if (Array.isArray(data)) {
+          setPackages(data);
+          setTotalPackages(data.length);
+          setTotalPages(1);
+        }
+      })
+      .finally(() => setPackagesLoading(false));
   };
 
   useEffect(() => {
@@ -69,8 +94,14 @@ export default function AdminPackagesPage() {
       .then((data) => {
         if (Array.isArray(data)) setCategories(data);
       });
-    fetchAdminPackages();
   }, []);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      fetchAdminPackages(page, searchQuery);
+    }, 200);
+    return () => clearTimeout(timer);
+  }, [page, searchQuery]);
 
   async function handlePackageSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -136,16 +167,29 @@ export default function AdminPackagesPage() {
     }
   }
 
-  function handlePackageEdit(pkg: any) {
-    const pt = pkg.pricingTiers || {};
+  async function handlePackageEdit(pkg: any) {
+    setLoadingEditId(pkg.id);
+    let fullPkg = pkg;
+    try {
+      const res = await fetch(`/api/package/${pkg.id}`);
+      if (res.ok) {
+        fullPkg = await res.json();
+      }
+    } catch {
+      // fallback to row data
+    } finally {
+      setLoadingEditId(null);
+    }
+
+    const pt = fullPkg.pricingTiers || {};
     const existingTiers = pt.adultTiers || {};
     setPackageForm({
-      title: pkg.title,
-      slug: pkg.slug || "",
-      categoryId: pkg.categoryId,
-      days: pkg.days,
-      price: pkg.price || "",
-      oldPrice: pkg.oldPrice || pt.oldPrice || "",
+      title: fullPkg.title,
+      slug: fullPkg.slug || "",
+      categoryId: fullPkg.categoryId,
+      days: fullPkg.days,
+      price: fullPkg.price || "",
+      oldPrice: fullPkg.oldPrice || pt.oldPrice || "",
       pricingTiers: {
         adultPrice: pt.adultPrice !== undefined ? String(pt.adultPrice) : pt.adultPrices?.["1"] ? String(pt.adultPrices["1"]) : "",
         kidPrice: pt.kidPrice !== undefined ? String(pt.kidPrice) : pt.kidPrices?.["1"] ? String(pt.kidPrices["1"]) : "",
@@ -162,11 +206,11 @@ export default function AdminPackagesPage() {
           "31-45": existingTiers["31-45"] !== undefined ? String(existingTiers["31-45"]) : "",
         },
       },
-      shortDescription: pkg.shortDescription,
-      detailedDescription: pkg.detailedDescription,
-      image: pkg.image || "",
+      shortDescription: fullPkg.shortDescription || "",
+      detailedDescription: fullPkg.detailedDescription || "",
+      image: fullPkg.image || "",
     });
-    setEditingPackage(pkg.id);
+    setEditingPackage(fullPkg.id);
     window.scrollTo({ top: 0, behavior: "auto" });
   }
 
@@ -473,11 +517,28 @@ export default function AdminPackagesPage() {
             </div>
           </form>
 
-          <div className="mt-6 overflow-x-auto">
-            <h3 className="font-semibold mb-2">
-              {isMainAdmin ? "Existing Packages" : "My Submitted Packages"}
-            </h3>
-            <table className="min-w-full bg-white border rounded text-sm">
+          <div className="mt-6 space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <h3 className="font-semibold text-gray-900">
+                {isMainAdmin ? "Existing Packages" : "My Submitted Packages"}{" "}
+                <span className="text-xs font-normal text-gray-500">({totalPackages} total)</span>
+              </h3>
+              <div className="relative w-full sm:w-72">
+                <Search className="h-4 w-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Input
+                  value={searchQuery}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    setPage(1);
+                  }}
+                  placeholder="Search packages..."
+                  className="pl-9 h-9 text-sm bg-white"
+                />
+              </div>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="min-w-full bg-white border rounded text-sm">
               <thead className="bg-gray-50">
                 <tr>
                   <th className="px-4 py-2 border">Image</th>
@@ -489,7 +550,13 @@ export default function AdminPackagesPage() {
                 </tr>
               </thead>
               <tbody>
-                {packages.length === 0 ? (
+                {packagesLoading ? (
+                  <tr>
+                    <td colSpan={isMainAdmin ? 6 : 5} className="px-4 py-8 text-center text-gray-500 border">
+                      Loading packages...
+                    </td>
+                  </tr>
+                ) : packages.length === 0 ? (
                   <tr>
                     <td colSpan={isMainAdmin ? 6 : 5} className="px-4 py-6 text-center text-gray-500 border">
                       No packages yet.
@@ -550,8 +617,13 @@ export default function AdminPackagesPage() {
                             </span>
                           ) : (
                             <div className="flex flex-wrap gap-2">
-                              <Button size="sm" variant="outline" onClick={() => handlePackageEdit(pkg)}>
-                                Edit
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                disabled={loadingEditId === pkg.id}
+                                onClick={() => handlePackageEdit(pkg)}
+                              >
+                                {loadingEditId === pkg.id ? "Loading..." : "Edit"}
                               </Button>
                               <Button size="sm" variant="destructive" onClick={() => handlePackageDelete(pkg.id)}>
                                 Delete
@@ -565,6 +637,38 @@ export default function AdminPackagesPage() {
                 )}
               </tbody>
             </table>
+            </div>
+
+            {/* Pagination Controls */}
+            {totalPages > 1 && (
+              <div className="flex items-center justify-between pt-2 text-xs sm:text-sm text-gray-600">
+                <span>
+                  Page <strong>{page}</strong> of <strong>{totalPages}</strong> ({totalPackages} packages)
+                </span>
+                <div className="flex items-center gap-2">
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    disabled={page <= 1 || packagesLoading}
+                    onClick={() => setPage((p) => Math.max(1, p - 1))}
+                  >
+                    <ChevronLeft className="h-4 w-4 mr-1" />
+                    Previous
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    disabled={page >= totalPages || packagesLoading}
+                    onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                  >
+                    Next
+                    <ChevronRight className="h-4 w-4 ml-1" />
+                  </Button>
+                </div>
+              </div>
+            )}
           </div>
         </CardContent>
       </Card>
