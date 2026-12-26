@@ -6,24 +6,34 @@ const BASE_URL = "https://flytolanka.com";
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: { id: string };
 }): Promise<Metadata> {
-  const { id } = await params;
+  const { id } = params;
+  const fallbackCanonical = `/things-to-do/${id}`;
   try {
     const isObjectId = /^[0-9a-fA-F]{24}$/.test(id);
     const item = await prisma.thingsToDo.findFirst({
       where: isObjectId ? { OR: [{ id }, { slug: id }] } : { slug: id },
+      select: {
+        id: true,
+        slug: true,
+        title: true,
+        excerpt: true,
+        image: true,
+      },
     });
     if (!item) {
       return {
         title: "Things to Do in Sri Lanka",
         description: "Discover the best activities and experiences in Sri Lanka.",
+        alternates: { canonical: fallbackCanonical },
       };
     }
 
     const canonicalPath = `/things-to-do/${item.slug || item.id}`;
     const description =
-      item.excerpt?.slice(0, 160) || `Discover ${item.title} in Sri Lanka with Fly To Lanka Tours.`;
+      item.excerpt?.slice(0, 160) ||
+      `Discover ${item.title} in Sri Lanka with Fly To Lanka Tours.`;
 
     return {
       title: item.title,
@@ -41,6 +51,7 @@ export async function generateMetadata({
     return {
       title: "Things to Do in Sri Lanka",
       description: "Discover top activities and places to visit in Sri Lanka.",
+      alternates: { canonical: fallbackCanonical },
     };
   }
 }

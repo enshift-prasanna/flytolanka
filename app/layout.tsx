@@ -30,9 +30,6 @@ export const metadata: Metadata = {
     "Sri Lanka honeymoon packages",
     "Sri Lanka wildlife safari",
   ],
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     locale: "en_US",

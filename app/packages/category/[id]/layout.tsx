@@ -6,16 +6,29 @@ const BASE_URL = "https://flytolanka.com";
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: { id: string };
 }): Promise<Metadata> {
-  const { id } = await params;
+  const { id } = params;
+  const fallbackCanonical = `/packages/category/${id}`;
+
   try {
-    const categories = await prisma.category.findMany();
-    const category = categories.find((c) => c.id === id || c.slug === id);
+    const isObjectId = /^[0-9a-fA-F]{24}$/.test(id);
+    const category = await prisma.category.findFirst({
+      where: isObjectId ? { OR: [{ id }, { slug: id }] } : { slug: id },
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        description: true,
+        image: true,
+      },
+    });
+
     if (!category) {
       return {
         title: "Sri Lanka Tour Category",
         description: "Browse Sri Lanka tour packages by category with Fly To Lanka Tours.",
+        alternates: { canonical: fallbackCanonical },
       };
     }
 
@@ -39,6 +52,7 @@ export async function generateMetadata({
     return {
       title: "Sri Lanka Tour Packages",
       description: "Browse curated Sri Lanka tour packages with Fly To Lanka Tours.",
+      alternates: { canonical: fallbackCanonical },
     };
   }
 }

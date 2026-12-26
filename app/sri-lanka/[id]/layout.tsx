@@ -6,18 +6,27 @@ const BASE_URL = "https://flytolanka.com";
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: { id: string };
 }): Promise<Metadata> {
-  const { id } = await params;
+  const { id } = params;
+  const fallbackCanonical = `/sri-lanka/${id}`;
   try {
     const isObjectId = /^[0-9a-fA-F]{24}$/.test(id);
     const post = await prisma.blog.findFirst({
       where: isObjectId ? { OR: [{ id }, { slug: id }] } : { slug: id },
+      select: {
+        id: true,
+        slug: true,
+        title: true,
+        excerpt: true,
+        image: true,
+      },
     });
     if (!post) {
       return {
         title: "Sri Lanka Travel Blog",
         description: "Travel guides, tips, and destination highlights across Sri Lanka.",
+        alternates: { canonical: fallbackCanonical },
       };
     }
 
@@ -41,6 +50,7 @@ export async function generateMetadata({
     return {
       title: "Sri Lanka Travel Blog",
       description: "Travel guides and destination articles for Sri Lanka.",
+      alternates: { canonical: fallbackCanonical },
     };
   }
 }

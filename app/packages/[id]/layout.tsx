@@ -9,7 +9,15 @@ async function getPackageForSeo(id: string) {
     const isObjectId = /^[0-9a-fA-F]{24}$/.test(id);
     return await (prisma.package as any).findFirst({
       where: isObjectId ? { OR: [{ id }, { slug: id }] } : { slug: id },
-      include: { category: true },
+      select: {
+        id: true,
+        slug: true,
+        title: true,
+        shortDescription: true,
+        days: true,
+        image: true,
+        pricingTiers: true,
+      },
     });
   } catch {
     return null;
@@ -19,15 +27,17 @@ async function getPackageForSeo(id: string) {
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: { id: string };
 }): Promise<Metadata> {
-  const { id } = await params;
+  const { id } = params;
+  const fallbackCanonical = `/packages/${id}`;
   const pkg = await getPackageForSeo(id);
 
   if (!pkg) {
     return {
       title: "Sri Lanka Tour Package",
       description: "Explore private Sri Lanka tour packages with Fly To Lanka Tours.",
+      alternates: { canonical: fallbackCanonical },
     };
   }
 
@@ -61,9 +71,9 @@ export default async function PackageDetailLayout({
   params,
 }: {
   children: React.ReactNode;
-  params: Promise<{ id: string }>;
+  params: { id: string };
 }) {
-  const { id } = await params;
+  const { id } = params;
   const pkg = await getPackageForSeo(id);
   const priceNum = pkg ? getStartingTierPrice(pkg.pricingTiers) : 0;
 
