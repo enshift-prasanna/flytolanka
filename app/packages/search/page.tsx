@@ -108,7 +108,7 @@ function SearchResultsContent() {
       <section className="py-14 lg:py-18">
         <div className="container mx-auto px-4 lg:px-24 space-y-16">
           {loading ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {Array.from({ length: 8 }).map((_, idx) => (
                 <div
                   key={idx}
@@ -132,7 +132,7 @@ function SearchResultsContent() {
               {/* Matching Packages */}
               <div>
                 {matchedPackages.length > 0 ? (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     {matchedPackages.map((pkg) => (
                       <PackageCard key={pkg.id} pkg={pkg} compact />
                     ))}
@@ -176,7 +176,7 @@ function SearchResultsContent() {
                       View all packages →
                     </Link>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     {otherPackages.map((pkg) => (
                       <PackageCard key={pkg.id} pkg={pkg} compact />
                     ))}

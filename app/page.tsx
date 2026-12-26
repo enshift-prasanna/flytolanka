@@ -469,7 +469,7 @@ export default function HomePage() {
           </Reveal>
 
           {packagesLoading ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {Array.from({ length: 8 }).map((_, idx) => (
                 <div
                   key={idx}
@@ -489,7 +489,7 @@ export default function HomePage() {
               ))}
             </div>
           ) : randomPackages.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {randomPackages.map((pkg) => (
                 <PackageCard key={pkg.id} pkg={pkg} compact />
               ))}

@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { Clock, Users, Star, ArrowLeft, ArrowRight } from "lucide-react";
+import { Clock, Users, Star, ArrowLeft, ArrowRight, DollarSign, Tag } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -391,7 +391,7 @@ export default function PackageDetailPage({ params }: { params: { id: string } }
     <div className="flex flex-col min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100">
       {/* Hero Section */}
       <section className="relative overflow-hidden" id="top">
-        <div className="relative min-h-[480px] lg:min-h-[540px] flex items-center py-8 sm:py-12 lg:py-16">
+        <div className="relative min-h-[380px] sm:min-h-[480px] lg:min-h-[540px] flex items-center py-7 sm:py-12 lg:py-16">
           <Image
             src={optimizeImage(packageData.image, 1600)}
             alt={packageData.title}
@@ -400,129 +400,120 @@ export default function PackageDetailPage({ params }: { params: { id: string } }
             priority
           />
           {/* Layered overlays */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/40 to-black/70" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/45 to-black/80" />
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_25%,rgba(255,255,255,0.18),transparent_60%)]" />
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_75%,rgba(255,255,255,0.12),transparent_55%)]" />
           {/* Content */}
           <div className="relative z-10 w-full">
             <div className="container mx-auto px-4 lg:px-24">
               <Reveal>
-                <div className="max-w-4xl text-white">
-                  <div className="flex flex-wrap items-center gap-3 mb-4 sm:mb-5">
-                    <Link href="/packages/search" className="inline-flex items-center gap-2 text-white/90 hover:text-white text-sm backdrop-blur-sm px-3.5 py-1.5 rounded-full bg-black/30 hover:bg-black/50 border border-white/20 transition-colors">
-                      <ArrowLeft className="h-4 w-4" /> Back
+                <div className="w-full max-w-6xl text-white">
+                  <div className="flex flex-wrap items-center gap-3 mb-3 sm:mb-5">
+                    <Link href="/packages/search" className="inline-flex items-center gap-2 text-white/90 hover:text-white text-xs sm:text-sm backdrop-blur-sm px-3 py-1.5 rounded-full bg-black/35 hover:bg-black/50 border border-white/20 transition-colors">
+                      <ArrowLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" /> Back
                     </Link>
-                    {/* <Badge className="bg-emerald-600/90 backdrop-blur-sm px-3 py-1 rounded-full shadow shadow-emerald-900/30">{category?.name}</Badge> */}
                   </div>
-                  <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 sm:mb-5 leading-tight tracking-tight text-balance drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]">
+                  <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold mb-3 sm:mb-5 leading-snug sm:leading-tight tracking-tight text-balance drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]">
                     {packageData.title}
                   </h1>
-                  <p className="text-base sm:text-lg lg:text-xl text-white/90 mb-6 sm:mb-8 leading-relaxed max-w-3xl">
+                  <p className="text-sm sm:text-lg lg:text-xl text-white/90 mb-5 sm:mb-8 leading-relaxed max-w-3xl">
                     {packageData.shortDescription}
                   </p>
-                  <div className="hidden lg:grid grid-cols-5 gap-6 max-w-5xl">
-                    <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-xl px-4 py-3 border border-white/10">
-                      <Clock className="h-6 w-6 text-secondary" />
-                      <div>
-                        <p className="text-xs uppercase tracking-wide text-white/70">Duration</p>
-                        <p className="font-semibold">{packageData.days} Days</p>
+                  <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-stretch gap-2.5 sm:gap-3">
+                    {/* Duration */}
+                    <div className="flex items-center gap-2.5 sm:gap-3 bg-black/45 backdrop-blur-md rounded-xl px-3 sm:px-4 py-2.5 border border-white/20">
+                      <div className="p-1.5 sm:p-2 rounded-lg bg-white/10 shrink-0">
+                        <Clock className="h-4 w-4 text-emerald-300" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-[10px] font-semibold uppercase tracking-wider text-white/70">Duration</p>
+                        <p className="text-xs sm:text-sm font-bold text-white whitespace-nowrap">{packageData.days} Days</p>
                       </div>
                     </div>
+
+                    {/* Price */}
                     {(getBottomBarPrice() !== "Custom Quote" || packageData.price) && (
-                      <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-xl px-4 py-3 border border-white/10">
-                        <Star className="h-6 w-6 text-secondary fill-current shrink-0" />
-                        <div>
-                          <p className="text-xs uppercase tracking-wide text-white/70">Price</p>
-                          <div className="flex items-baseline gap-2">
+                      <div className="flex items-center gap-2.5 sm:gap-3 bg-black/45 backdrop-blur-md rounded-xl px-3 sm:px-4 py-2.5 border border-white/20">
+                        <div className="p-1.5 sm:p-2 rounded-lg bg-white/10 shrink-0">
+                          <DollarSign className="h-4 w-4 text-yellow-300" />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5">
+                            <p className="text-[10px] font-semibold uppercase tracking-wider text-white/70">Price</p>
                             {(packageData.oldPrice || packageData.pricingTiers?.oldPrice) && (
-                              <span className="text-xs sm:text-sm text-red-400 line-through font-medium notranslate" translate="no">
+                              <span className="text-[10px] sm:text-[11px] text-red-300 line-through font-medium whitespace-nowrap notranslate" translate="no">
                                 {packageData.oldPrice || packageData.pricingTiers?.oldPrice}
                               </span>
                             )}
-                            <p className="font-semibold notranslate" translate="no">
+                          </div>
+                          <div className="flex items-baseline gap-1 flex-wrap">
+                            <p className="text-xs sm:text-sm font-bold text-white whitespace-nowrap notranslate" translate="no">
                               {getBottomBarPrice() !== "Custom Quote"
                                 ? `USD ${getBottomBarPrice()}`
                                 : packageData.price}
                             </p>
+                            {getBottomBarPrice() !== "Custom Quote" && (
+                              <span className="text-[10px] sm:text-[11px] text-white/75 font-normal whitespace-nowrap">
+                                {isHoneymoon ? "/ couple" : "/ person"}
+                              </span>
+                            )}
                           </div>
-                          {getBottomBarPrice() !== "Custom Quote" && (
-                            <p className="text-[11px] text-white/75 leading-tight">
-                              {isHoneymoon ? "per couple" : "per person"}
-                            </p>
-                          )}
                         </div>
                       </div>
                     )}
-                    <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-xl px-4 py-3 border border-white/10">
-                      <Users className="h-6 w-6 text-secondary" />
-                      <div>
-                        <p className="text-xs uppercase tracking-wide text-white/70">Group Size</p>
-                        <p className="font-semibold">Any</p>
+
+                    {/* Group Size */}
+                    <div className="flex items-center gap-2.5 sm:gap-3 bg-black/45 backdrop-blur-md rounded-xl px-3 sm:px-4 py-2.5 border border-white/20">
+                      <div className="p-1.5 sm:p-2 rounded-lg bg-white/10 shrink-0">
+                        <Users className="h-4 w-4 text-sky-300" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-[10px] font-semibold uppercase tracking-wider text-white/70">Group Size</p>
+                        <p className="text-xs sm:text-sm font-bold text-white whitespace-nowrap">
+                          {isHoneymoon ? "2 (Couple)" : "Any"}
+                        </p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-xl px-4 py-3 border border-white/10">
-                      <Star className="h-6 w-6 text-yellow-400 fill-current" />
-                      <div>
-                        <p className="text-xs uppercase tracking-wide text-white/70">Rating</p>
-                        <p className="font-semibold">5</p>
+
+                    {/* Rating */}
+                    <div className="flex items-center gap-2.5 sm:gap-3 bg-black/45 backdrop-blur-md rounded-xl px-3 sm:px-4 py-2.5 border border-white/20">
+                      <div className="p-1.5 sm:p-2 rounded-lg bg-white/10 shrink-0">
+                        <Star className="h-4 w-4 text-yellow-400 fill-current" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-[10px] font-semibold uppercase tracking-wider text-white/70">Rating</p>
+                        <p className="text-xs sm:text-sm font-bold text-white whitespace-nowrap">5.0 / 5</p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-xl px-4 py-3 border border-white/10">
-                      {/* Badge removed */}
-                      <div>
-                        <p className="text-xs uppercase tracking-wide text-white/70">Category</p>
-                        <p className="font-semibold whitespace-nowrap">{category?.name}</p>
+
+                    {/* Category */}
+                    {category?.name && (
+                      <div className="col-span-2 sm:col-span-1 flex items-center gap-2.5 sm:gap-3 bg-black/45 backdrop-blur-md rounded-xl px-3 sm:px-4 py-2.5 border border-white/20">
+                        <div className="p-1.5 sm:p-2 rounded-lg bg-white/10 shrink-0">
+                          <Tag className="h-4 w-4 text-emerald-300" />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-[10px] font-semibold uppercase tracking-wider text-white/70">Category</p>
+                          <p className="text-xs sm:text-sm font-bold text-white truncate sm:whitespace-nowrap">{category.name}</p>
+                        </div>
                       </div>
-                    </div>
+                    )}
                   </div>
                 </div>
               </Reveal>
             </div>
           </div>
         </div>
-        {/* Floating stats bar (mobile) */}
-        <div className="lg:hidden -mt-10 relative z-10 px-4">
-          <div className="grid grid-cols-2 gap-4">
-            <div className="bg-white rounded-xl shadow-md px-4 py-3 flex items-center gap-3">
-              <Clock className="h-5 w-5 text-secondary" />
-              <span className="text-sm font-medium">{packageData.days} Days</span>
-            </div>
-            {packageData.price && (
-              <div className="bg-white rounded-xl shadow-md px-4 py-3 flex items-center gap-3">
-                <Star className="h-5 w-5 text-secondary fill-current" />
-                <span className="text-sm font-medium">
-                  {packageData.price.toLowerCase().includes("pp")
-                    ? packageData.price
-                    : `PP ${packageData.price}`}
-                </span>
-              </div>
-            )}
-            <div className="bg-white rounded-xl shadow-md px-4 py-3 flex items-center gap-3">
-              <Users className="h-5 w-5 text-secondary" />
-              <span className="text-sm font-medium">Any</span>
-            </div>
-            <div className="bg-white rounded-xl shadow-md px-4 py-3 flex items-center gap-3">
-              <Star className="h-5 w-5 text-yellow-500 fill-current" />
-              <span className="text-sm font-medium">5</span>
-            </div>
-            <div className="bg-white rounded-xl shadow-md px-4 py-3 flex items-center gap-3 col-span-2">
-              <span className="text-xs font-semibold tracking-wide bg-secondary/10 text-secondary px-2 py-1 rounded">{category?.name?.split(' ')[0]}</span>
-              <span className="text-sm font-medium">Category: {category?.name}</span>
-            </div>
-          </div>
-        </div>
-        <div className="absolute bottom-0 left-0 w-full h-20 bg-gradient-to-b from-transparent to-white" />
       </section>
 
-
       {/* Content Section */}
-      <section className="py-20 relative" id="overview">
+      <section className="py-8 sm:py-14 lg:py-20 relative" id="overview">
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
           <div className="absolute -top-32 -right-16 w-72 h-72 bg-slate-200/30 rounded-full blur-3xl" />
           <div className="absolute bottom-0 left-0 w-80 h-80 bg-slate-200/30 rounded-full blur-3xl" />
         </div>
         <div className="relative container mx-auto px-4 lg:px-24">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-12">
             {/* Main Content */}
             <div className="lg:col-span-2 space-y-10">
               {/* Package Description */}
@@ -540,9 +531,9 @@ export default function PackageDetailPage({ params }: { params: { id: string } }
             </div>
 
             <div className="lg:col-span-1 pb-36">
-              <div className="lg:sticky lg:top-16">
+              <div className="lg:sticky lg:top-36">
                 <Reveal>
-                  <Card id="inquiry" className="shadow-md hover:shadow-xl transition-shadow border-gray-200/70 rounded-2xl backdrop-blur-sm bg-white/95">
+                  <Card id="inquiry" className="py-2 scroll-mt-36 shadow-md hover:shadow-xl transition-shadow border-gray-200/70 rounded-2xl backdrop-blur-sm bg-white/95">
                   <CardHeader className="p-4 pb-1">
                     <CardTitle className="text-lg font-bold">Book Your Private Driver</CardTitle>
                     <p className="text-xs text-gray-500">Fields marked with an * are required</p>

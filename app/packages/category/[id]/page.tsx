@@ -136,7 +136,7 @@ export default function CategoryPage({ params }: PageProps) {
         <div className="absolute bottom-0 left-0 w-72 h-72 bg-slate-200/30 rounded-full blur-3xl" />
         <div className="relative container mx-auto px-4 lg:px-24">
           {loading ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {Array.from({ length: 8 }).map((_, idx) => (
                 <div
                   key={idx}
@@ -162,7 +162,7 @@ export default function CategoryPage({ params }: PageProps) {
               ))}
             </div>
           ) : packages.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {packages.map((pkg: any, idx: number) => (
                 <Reveal key={pkg.id} className={idx % 2 === 0 ? 'delay-75 h-full' : 'h-full'}>
                   <PackageCard pkg={pkg} categoryName={category?.name} compact />

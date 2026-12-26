@@ -151,41 +151,35 @@ export default function PackagesPage() {
         <div className="relative container mx-auto lg:px-24 px-4">
           {/* ...removed 'Choose Your Adventure' heading and description... */}
           {loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-              {Array.from({ length: 6 }).map((_, idx) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {Array.from({ length: 8 }).map((_, idx) => (
                 <div
                   key={idx}
                   className="overflow-hidden bg-white border border-gray-200 rounded-2xl shadow-md p-0 flex flex-col"
                 >
-                  <Skeleton className="h-48 w-full rounded-t-2xl rounded-b-none" />
-                  <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
+                  <Skeleton className="h-40 w-full rounded-t-2xl rounded-b-none" />
+                  <div className="p-4 space-y-2.5 flex-1 flex flex-col justify-between">
                     <div className="space-y-2">
-                      <Skeleton className="h-6 w-3/4" />
+                      <Skeleton className="h-5 w-3/4" />
                       <Skeleton className="h-4 w-full" />
                       <Skeleton className="h-4 w-5/6" />
-                    </div>
-                    <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
-                      <Skeleton className="h-4 w-24" />
-                      <Skeleton className="h-9 w-28 rounded-lg" />
                     </div>
                   </div>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {categories.map((category: any, idx) => (
-                <Reveal key={category.id} className={idx % 2 === 0 ? 'delay-75' : ''}>
+                <Reveal key={category.id} className={idx % 2 === 0 ? 'delay-75 h-full' : 'h-full'}>
                   <Link href={`/packages/category/${category.slug || category.id}`} className="block h-full">
-                    <Card className="pt-0 group overflow-hidden cursor-pointer h-full bg-white border border-gray-200 rounded-2xl shadow-md hover:shadow-xl transition-all hover:-translate-y-1">
-                      <div className="relative h-48 w-full overflow-hidden">
-                        <Image src={optimizeImage(category.image, 600)} alt={category.name} width={400} height={300} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/0 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                          {/* Removed colored line on hover */}
+                    <Card className="p-0 gap-0 group overflow-hidden cursor-pointer h-full bg-white border border-gray-200 rounded-2xl shadow-md hover:shadow-lg transition-shadow flex flex-col">
+                      <div className="relative h-40 w-full overflow-hidden shrink-0">
+                        <Image src={optimizeImage(category.image, 600)} alt={category.name} width={400} height={300} className="w-full h-full object-cover" />
                       </div>
-                      <CardHeader className="space-y-2">
-                        <CardTitle className="text-lg font-semibold text-gray-900 group-hover:text-primary transition-colors">{category.name}</CardTitle>
-                        <CardDescription className="text-gray-600 leading-relaxed line-clamp-3">{category.description}</CardDescription>
+                      <CardHeader className="p-4 flex flex-col gap-1.5 flex-1">
+                        <CardTitle className="text-base font-semibold text-gray-900 group-hover:text-primary transition-colors leading-snug">{category.name}</CardTitle>
+                        <CardDescription className="text-xs text-gray-600 leading-relaxed line-clamp-3">{category.description}</CardDescription>
                       </CardHeader>
                     </Card>
                   </Link>
