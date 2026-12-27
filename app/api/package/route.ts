@@ -171,6 +171,7 @@ export async function PUT(req: Request) {
   const data = await req.json();
   const {
     id,
+    publish,
     status: _ignoredStatus,
     createdById: _ignoredCreator,
     createdByUsername: _ignoredCreatorName,
@@ -206,9 +207,19 @@ export async function PUT(req: Request) {
     rest.slug = await generateUniquePackageSlug(rest.slug || rest.title, id);
   }
 
+  const updateData: Record<string, any> = {
+    ...rest,
+    updatedAt: new Date(),
+  };
+
+  if (session.role === "MAIN_ADMIN" && publish === true) {
+    updateData.status = "APPROVED";
+    updateData.approvedAt = new Date();
+  }
+
   const pkg = await (prisma.package as any).update({
     where: { id },
-    data: rest,
+    data: updateData,
   });
   const [enriched] = await attachCategories([pkg]);
   return NextResponse.json(enriched);

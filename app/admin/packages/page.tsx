@@ -11,7 +11,7 @@ import { GROUP_TIERS } from "@/lib/pricing";
 import { RichTextEditor } from "@/components/rich-text-editor";
 import { useAuth } from "@/components/auth-context";
 import { uploadAdminImage } from "@/lib/cloudinary-upload";
-import { Clock, Lock, Users, Search, ChevronLeft, ChevronRight } from "lucide-react";
+import { Clock, Lock, Users, Search, ChevronLeft, ChevronRight, CheckCircle2 } from "lucide-react";
 
 const EMPTY_PACKAGE_FORM = {
   title: "",
@@ -53,6 +53,8 @@ export default function AdminPackagesPage() {
   const [loadingEditId, setLoadingEditId] = useState<string | null>(null);
   const [packageForm, setPackageForm] = useState(EMPTY_PACKAGE_FORM);
   const [editingPackage, setEditingPackage] = useState<string | null>(null);
+  const [editingPackageStatus, setEditingPackageStatus] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
   const PAGE_SIZE = 15;
 
   const selectedCategoryObj = categories.find((c) => c.id === packageForm.categoryId);
@@ -94,6 +96,13 @@ export default function AdminPackagesPage() {
       .then((data) => {
         if (Array.isArray(data)) setCategories(data);
       });
+
+    if (typeof window !== "undefined") {
+      const editId = new URLSearchParams(window.location.search).get("edit");
+      if (editId) {
+        handlePackageEdit({ id: editId });
+      }
+    }
   }, []);
 
   useEffect(() => {
@@ -103,68 +112,83 @@ export default function AdminPackagesPage() {
     return () => clearTimeout(timer);
   }, [page, searchQuery]);
 
+  async function savePackage(publish = false) {
+    setSaving(true);
+    try {
+      let imageUrl = packageForm.image;
+      if (imageUrl && typeof imageUrl !== "string") {
+        imageUrl = await uploadAdminImage(imageUrl as any);
+      }
+
+      const pt = packageForm.pricingTiers;
+      const cleanedPricingTiers: Record<string, any> = {};
+
+      if (isHoneymoonCategory) {
+        if (pt.couplePrice && String(pt.couplePrice).trim() !== "") {
+          cleanedPricingTiers.couplePrice = Number(pt.couplePrice);
+        }
+      } else {
+        const cleanedAdultTiers: Record<string, number> = {};
+        if (pt.adultTiers) {
+          Object.entries(pt.adultTiers).forEach(([k, v]) => {
+            if (v !== undefined && String(v).trim() !== "" && !isNaN(Number(v))) {
+              cleanedAdultTiers[k] = Number(v);
+            }
+          });
+        }
+        if (Object.keys(cleanedAdultTiers).length > 0) {
+          cleanedPricingTiers.adultTiers = cleanedAdultTiers;
+        }
+        if (pt.kidPrice && String(pt.kidPrice).trim() !== "") {
+          cleanedPricingTiers.kidPrice = Number(pt.kidPrice);
+        }
+        if (pt.infantPrice && String(pt.infantPrice).trim() !== "") {
+          cleanedPricingTiers.infantPrice = Number(pt.infantPrice);
+        }
+      }
+
+      if (packageForm.oldPrice && packageForm.oldPrice.trim() !== "") {
+        cleanedPricingTiers.oldPrice = packageForm.oldPrice.trim();
+      }
+
+      const hasAnyPricing = Object.keys(cleanedPricingTiers).length > 0;
+      const { oldPrice: _omitOldPrice, ...restPackageForm } = packageForm;
+
+      const payload = {
+        ...restPackageForm,
+        pricingTiers: hasAnyPricing ? cleanedPricingTiers : null,
+        image: imageUrl,
+      };
+
+      const method = editingPackage ? "PUT" : "POST";
+      const res = await fetch("/api/package", {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(
+          editingPackage ? { id: editingPackage, publish, ...payload } : payload
+        ),
+      });
+
+      if (res.ok) {
+        setPackageForm(EMPTY_PACKAGE_FORM);
+        setEditingPackage(null);
+        setEditingPackageStatus(null);
+        if (typeof window !== "undefined" && window.location.search.includes("edit=")) {
+          window.history.replaceState({}, "", "/admin/packages");
+        }
+        fetchAdminPackages();
+      } else {
+        const errData = await res.json().catch(() => ({}));
+        alert(errData.error || "Failed to save package");
+      }
+    } finally {
+      setSaving(false);
+    }
+  }
+
   async function handlePackageSubmit(e: React.FormEvent) {
     e.preventDefault();
-    let imageUrl = packageForm.image;
-    if (imageUrl && typeof imageUrl !== "string") {
-      imageUrl = await uploadAdminImage(imageUrl as any);
-    }
-
-    const pt = packageForm.pricingTiers;
-    const cleanedPricingTiers: Record<string, any> = {};
-
-    if (isHoneymoonCategory) {
-      if (pt.couplePrice && String(pt.couplePrice).trim() !== "") {
-        cleanedPricingTiers.couplePrice = Number(pt.couplePrice);
-      }
-    } else {
-      const cleanedAdultTiers: Record<string, number> = {};
-      if (pt.adultTiers) {
-        Object.entries(pt.adultTiers).forEach(([k, v]) => {
-          if (v !== undefined && String(v).trim() !== "" && !isNaN(Number(v))) {
-            cleanedAdultTiers[k] = Number(v);
-          }
-        });
-      }
-      if (Object.keys(cleanedAdultTiers).length > 0) {
-        cleanedPricingTiers.adultTiers = cleanedAdultTiers;
-      }
-      if (pt.kidPrice && String(pt.kidPrice).trim() !== "") {
-        cleanedPricingTiers.kidPrice = Number(pt.kidPrice);
-      }
-      if (pt.infantPrice && String(pt.infantPrice).trim() !== "") {
-        cleanedPricingTiers.infantPrice = Number(pt.infantPrice);
-      }
-    }
-
-    if (packageForm.oldPrice && packageForm.oldPrice.trim() !== "") {
-      cleanedPricingTiers.oldPrice = packageForm.oldPrice.trim();
-    }
-
-    const hasAnyPricing = Object.keys(cleanedPricingTiers).length > 0;
-    const { oldPrice: _omitOldPrice, ...restPackageForm } = packageForm;
-
-    const payload = {
-      ...restPackageForm,
-      pricingTiers: hasAnyPricing ? cleanedPricingTiers : null,
-      image: imageUrl,
-    };
-
-    const method = editingPackage ? "PUT" : "POST";
-    const res = await fetch("/api/package", {
-      method,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(editingPackage ? { id: editingPackage, ...payload } : payload),
-    });
-
-    if (res.ok) {
-      setPackageForm(EMPTY_PACKAGE_FORM);
-      setEditingPackage(null);
-      fetchAdminPackages();
-    } else {
-      const errData = await res.json().catch(() => ({}));
-      alert(errData.error || "Failed to save package");
-    }
+    await savePackage(false);
   }
 
   async function handlePackageEdit(pkg: any) {
@@ -211,6 +235,7 @@ export default function AdminPackagesPage() {
       image: fullPkg.image || "",
     });
     setEditingPackage(fullPkg.id);
+    setEditingPackageStatus(fullPkg.status || "APPROVED");
     window.scrollTo({ top: 0, behavior: "auto" });
   }
 
@@ -239,7 +264,14 @@ export default function AdminPackagesPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>{editingPackage ? "Edit Package" : "Add New Package"}</CardTitle>
+          <div className="flex items-center gap-2">
+            <CardTitle>{editingPackage ? "Edit Package" : "Add New Package"}</CardTitle>
+            {editingPackage && editingPackageStatus && editingPackageStatus !== "APPROVED" && (
+              <Badge className="bg-amber-100 text-amber-800 hover:bg-amber-100 border border-amber-300 text-xs">
+                {editingPackageStatus}
+              </Badge>
+            )}
+          </div>
         </CardHeader>
         <CardContent>
           {isSubAdmin && (
@@ -498,17 +530,39 @@ export default function AdminPackagesPage() {
               />
             </div>
 
-            <div className="flex gap-2">
-              <Button type="submit" variant="default">
-                {editingPackage ? "Update" : "Add"} Package
-              </Button>
+            <div className="flex flex-wrap gap-2">
+              {isMainAdmin && editingPackage && editingPackageStatus && editingPackageStatus !== "APPROVED" ? (
+                <>
+                  <Button
+                    type="button"
+                    disabled={saving}
+                    onClick={() => savePackage(true)}
+                    className="bg-emerald-600 hover:bg-emerald-700 text-white"
+                  >
+                    <CheckCircle2 className="h-4 w-4 mr-1.5" />
+                    {saving ? "Publishing..." : "Save & Publish"}
+                  </Button>
+                  <Button type="submit" variant="outline" disabled={saving}>
+                    Save Changes (Keep {editingPackageStatus === "PENDING" ? "Pending" : editingPackageStatus})
+                  </Button>
+                </>
+              ) : (
+                <Button type="submit" variant="default" disabled={saving}>
+                  {editingPackage ? "Update" : "Add"} Package
+                </Button>
+              )}
               {editingPackage && (
                 <Button
                   type="button"
                   variant="secondary"
+                  disabled={saving}
                   onClick={() => {
                     setEditingPackage(null);
+                    setEditingPackageStatus(null);
                     setPackageForm(EMPTY_PACKAGE_FORM);
+                    if (typeof window !== "undefined" && window.location.search.includes("edit=")) {
+                      window.history.replaceState({}, "", "/admin/packages");
+                    }
                   }}
                 >
                   Cancel

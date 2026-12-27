@@ -10,8 +10,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import Link from "next/link";
 import { GROUP_TIERS } from "@/lib/pricing";
-import { CheckCircle2, XCircle, Trash2, Clock, User, Eye } from "lucide-react";
+import { CheckCircle2, XCircle, Trash2, Clock, User, Eye, Pencil } from "lucide-react";
 
 interface PendingApprovalsTabProps {
   packages: any[];
@@ -153,7 +154,7 @@ export function PendingApprovalsTab({ packages, onRefresh }: PendingApprovalsTab
                     </div>
                   </div>
 
-                  {/* 2 x 2 Action Button Grid */}
+                  {/* Action Button Grid */}
                   <div className="grid grid-cols-2 gap-2 shrink-0 w-full md:w-56">
                     <Button
                       size="sm"
@@ -185,10 +186,21 @@ export function PendingApprovalsTab({ packages, onRefresh }: PendingApprovalsTab
                     </Button>
                     <Button
                       size="sm"
+                      variant="outline"
+                      asChild
+                      className="w-full border-blue-200 text-blue-700 hover:bg-blue-50"
+                    >
+                      <Link href={`/admin/packages?edit=${pkg.id}`}>
+                        <Pencil className="h-4 w-4 mr-1.5" />
+                        Edit
+                      </Link>
+                    </Button>
+                    <Button
+                      size="sm"
                       variant="destructive"
                       disabled={busyId === pkg.id}
                       onClick={() => handleDelete(pkg.id)}
-                      className="w-full"
+                      className="w-full col-span-2"
                     >
                       <Trash2 className="h-4 w-4 mr-1.5" />
                       Delete
@@ -350,6 +362,17 @@ export function PendingApprovalsTab({ packages, onRefresh }: PendingApprovalsTab
                     onClick={() => setPreviewPkg(null)}
                   >
                     Close
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    asChild
+                    className="border-blue-200 text-blue-700 hover:bg-blue-50"
+                  >
+                    <Link href={`/admin/packages?edit=${previewPkg.id}`}>
+                      <Pencil className="h-4 w-4 mr-1.5" />
+                      Edit
+                    </Link>
                   </Button>
                   <Button
                     size="sm"
